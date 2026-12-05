@@ -53,11 +53,15 @@ Các giắc cắm `J2 (GPS)`, `J3 (CAM)`, IC chuyển mạch `74HC4066N` và tha
 
 1. **Bước 1 — Kiểm tra bo `sensor1` trước khi cắm:** Ngắt toàn bộ nguồn cấp trước khi thao tác.
    ![Bo sensor1 sẵn sàng lắp đặt cảm biến](https://raw.githubusercontent.com/PTITCube/PTITCube-Figs/main/png/step_03a_sensor_base_ready.png)
-2. **Bước 2 — Cắm 3 module cảm biến I2C đúng thứ tự chân:**
-   - `GY-BMP280` (6 chân, địa chỉ `0x76`): `VCC – GND – SCL – SDA – CSB – SDO` từ phải sang trái.
-   - `MPU6500 / MPU9250` (10 chân, địa chỉ `0x68`): đặt phẳng song song với mặt PCB.
-   - `GY-271` (5 chân, la bàn): `VCC – GND – SCL – SDA – DRDY` từ phải sang trái.
-   ![Hướng dẫn cắm 3 module cảm biến I2C trên bo sensor1](https://raw.githubusercontent.com/PTITCube/PTITCube-Figs/main/png/step_03b_sensors_exploded.png)
+2. **Bước 2 — Cắm lần lượt từng module cảm biến I2C & IC chuyển mạch:**
+   - **2.1. Cảm biến `GY-BMP280` (Jump Header đen 1×6, địa chỉ `0x76`):** Thứ tự chân từ phải sang trái: `VCC – GND – SCL – SDA – CSB – SDO`.
+     ![Cắm GY-BMP280 trên bo sensor1](https://raw.githubusercontent.com/PTITCube/PTITCube-Figs/main/png/step_03b_bmp280.png)
+   - **2.2. Cảm biến `MPU6500 / MPU9250` (Jump Header đen 1×10, địa chỉ `0x68`):** Đặt phẳng song song với mặt PCB.
+     ![Cắm MPU6500 trên bo sensor1](https://raw.githubusercontent.com/PTITCube/PTITCube-Figs/main/png/step_03c_mpu6500.png)
+   - **2.3. Cảm biến `GY-271` (Jump Header đen 1×5, la bàn):** Thứ tự chân `VCC – GND – SCL – SDA – DRDY` từ phải sang trái.
+     ![Cắm GY-271 trên bo sensor1](https://raw.githubusercontent.com/PTITCube/PTITCube-Figs/main/png/step_03d_gy271.png)
+   - **2.4. IC chuyển mạch `74HC4066N` (Đế DIP-14 Socket đen):** Cắm đúng chiều vết khuyết chân 1 hướng lên phía TRÊN.
+     ![Cắm IC 74HC4066N vào đế DIP-14](https://raw.githubusercontent.com/PTITCube/PTITCube-Figs/main/png/step_03e_74hc4066.png)
 3. **Bước 3 — Hoàn tất cụm cảm biến & cắm dây `GPS` / `Camera`:**
    - Cắm dây 4 chân `GNSS L76X` vào **`J2 (GPS)`** (`Pin 4 = VCC 5V`).
    - Cắm dây 4 chân `ESP32-CAM` vào **`J3 (CAM)`** (`Pin 1 = VCC 3.3V`). Tuyệt đối không cắm nhầm hai cổng này.
