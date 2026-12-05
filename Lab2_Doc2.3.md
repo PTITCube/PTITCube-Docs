@@ -33,3 +33,16 @@ Không sạc pin vượt 4.25 V. Ngừng xả khi pin còn 3.0 V; xả dưới 2
 
 - Đối chiếu cực tính pin và các đầu nối với sơ đồ lắp ráp.
 - Giữ nguyên địa chỉ I2C của MAX17048 là `0x36`.
+
+
+---
+
+## 🔧 Minh họa Kết nối Dây cắm & Công tắc Nguồn trên Bo `EPS_v1.2` (Từ mô hình CAD 3D)
+
+![Vị trí các giắc dây cắm và công tắc trượt trên bo EPS_v1.2](https://raw.githubusercontent.com/PTITCube/PTITCube-Figs/main/png/step_02_eps_connectors_switches.png)
+
+- **Giắc `BAT1` (JST-GH 2P, mép dưới phải):** Cắm dây nguồn khối pin Li-Po 1S (`3.7V`).
+- **Giắc `RDS1` (JST-GH 2P, mép trên phải):** Cắm dây công tắc hành trình tách phóng (Limit Switch).
+- **Giắc `SOLAR1` (JST-GH 2P, mặt dưới bên trái):** Cắm dây tấm Solar Cell `110 × 80 mm` (`Pin 1: -`, `Pin 2: +`).
+- **Công tắc `U4 (POWER)`:** Gạt **TRÁI = OFF** (ngắt nguồn), **PHẢI = ON** (cấp nguồn hệ thống).
+- **Công tắc `U8 (SOURCE)`:** Gạt **TRÁI = WIRE** (sạc qua USB-C), **PHẢI = SOLAR** (sạc qua pin mặt trời).

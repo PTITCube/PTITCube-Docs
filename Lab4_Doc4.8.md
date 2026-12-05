@@ -43,3 +43,22 @@ Camera ESP32-CAM dùng chung UART2 với GNSS qua IC chuyển mạch `74HC4066`.
 
 - Đối chiếu điện áp cấp với yêu cầu của từng mô-đun.
 - Kiểm tra địa chỉ I2C và đường UART trước khi chạy chương trình.
+
+
+---
+
+## 🔧 Minh họa Lắp đặt Cụm Cảm biến & Tải trọng trên Bo `sensor1` (Từ mô hình CAD 3D)
+
+Các giắc cắm `J2 (GPS)`, `J3 (CAM)`, IC chuyển mạch `74HC4066N` và thanh Bus `2×16 (J1)` đã được lắp sẵn trên bo `sensor1`. Sinh viên thực hiện cắm 3 module cảm biến I2C và kết nối dây ngoại vi theo các bước:
+
+1. **Bước 1 — Kiểm tra bo `sensor1` trước khi cắm:** Ngắt toàn bộ nguồn cấp trước khi thao tác.
+   ![Bo sensor1 sẵn sàng lắp đặt cảm biến](https://raw.githubusercontent.com/PTITCube/PTITCube-Figs/main/png/step_03a_sensor_base_ready.png)
+2. **Bước 2 — Cắm 3 module cảm biến I2C đúng thứ tự chân:**
+   - `GY-BMP280` (6 chân, địa chỉ `0x76`): `VCC – GND – SCL – SDA – CSB – SDO` từ phải sang trái.
+   - `MPU6500 / MPU9250` (10 chân, địa chỉ `0x68`): đặt phẳng song song với mặt PCB.
+   - `GY-271` (5 chân, la bàn): `VCC – GND – SCL – SDA – DRDY` từ phải sang trái.
+   ![Hướng dẫn cắm 3 module cảm biến I2C trên bo sensor1](https://raw.githubusercontent.com/PTITCube/PTITCube-Figs/main/png/step_03b_sensors_exploded.png)
+3. **Bước 3 — Hoàn tất cụm cảm biến & cắm dây `GPS` / `Camera`:**
+   - Cắm dây 4 chân `GNSS L76X` vào **`J2 (GPS)`** (`Pin 4 = VCC 5V`).
+   - Cắm dây 4 chân `ESP32-CAM` vào **`J3 (CAM)`** (`Pin 1 = VCC 3.3V`). Tuyệt đối không cắm nhầm hai cổng này.
+   ![Hoàn tất lắp đặt cảm biến trên bo sensor1](https://raw.githubusercontent.com/PTITCube/PTITCube-Figs/main/png/step_03c_sensors_installed.png)
