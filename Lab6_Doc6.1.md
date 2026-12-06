@@ -6,9 +6,9 @@ Khung CubeSat không chỉ bảo vệ linh kiện mà còn:
 - **Định vị vệ tinh trong ống P-POD:** Giữ đúng kích thước bao ngoài để vệ tinh trượt ra khỏi ống mà không bị kẹt.
 - **Tản nhiệt:** Dẫn nhiệt từ linh kiện công suất ra bề mặt khung để bức xạ vào không gian.
 
-![Mô hình khung CubeSat 1U với các vách và thanh ray dẫn hướng ở góc](https://raw.githubusercontent.com/PTITCube/PTITCube-Figs/main/png/Lab6.1_structure.png)
+![Tổng quan kết cấu khung PTIT CubeSat 1.2U và hệ trục tọa độ +X/+Y/+Z](https://raw.githubusercontent.com/PTITCube/PTITCube-Figs/main/png/fig_01_system_overview_axes.png)
 
-*Mô hình khung CubeSat 1U.*
+*Mô hình kết cấu tổng thể PTIT CubeSat 1.2U & hệ trục `+X / +Y / +Z`.*
 
 ### 2. Tác động của khung cơ khí lên các phân hệ
 Một thay đổi nhỏ trong thiết kế cơ khí sẽ ngay lập tức gây ra hiệu ứng domino ảnh hưởng trực tiếp tới hoạt động của tất cả các phân hệ còn lại:

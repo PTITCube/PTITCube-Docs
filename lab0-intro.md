@@ -367,12 +367,13 @@ Trình mô phỏng 3D của CubeSat-LMS được xây dựng trên nền tảng 
 1. **Bước 1 - Khởi động Trình duyệt & Mở Trình Mô phỏng 3D:**
    - Truy cập vào hệ thống CubeSat-LMS, đăng nhập tài khoản học viên và mở **Lab 0: Tổng quan Kỹ thuật Không gian**. Chờ mô hình 3D của vệ tinh tải hoàn tất vào bộ nhớ đồ họa WebGL.
 2. **Bước 2 - Khám phá Khung sườn Cơ khí & Thanh ray Trượt:**
-   - Sử dụng thao tác xoay (Orbit) quan sát 4 thanh ray nhôm anodize cứng ở 4 góc dọc theo trục Z. Quan sát công tắc hành trình phóng (Deployment Switch) ở mặt đáy thanh ray và xác định vùng cấm nhô linh kiện (6.5 mm).
+   - Sử dụng thao tác xoay (Orbit) quan sát 4 thanh ray dẫn hướng ở 4 góc dọc theo trục $Z$, mặt **Phải (`-X`, vách `right_panel`)** gắn tấm pin mặt trời `110 × 80 mm`, mặt **Trái (`+X`, vách `left`)** dạng khung xương, cùng mặt **Đáy (`-Z`)** và khay pin đặt bên trong giữa đáy và bo `EPS` qua các trụ spacer đồng và vít 4 cạnh vàng đồng.
 3. **Bước 3 - Khám phá Tầng Bo mạch Đáy (Tầng 1: Nguồn & Máy tính Trung tâm):**
-   - Phóng to vào tầng bo mạch dưới cùng. Nhấp chuột vào vi xử lý **ESP32-WROOM-32** (2 nhân 240 MHz, 520 KB SRAM, 4 MB Flash), mạch sạc **TP4056**, pack pin sạc **Li-Po 3.7V** và chip đo dung lượng pin **MAX17048**.
-4. **Bước 4 - Khám phá Tầng Bo mạch Giữa (Tầng 2: Cảm biến & Viễn thông LoRa):**
-   - Nhấp chọn cảm biến quán tính 6 trục **MPU6500**, từ kế **QMC5883L**, cảm biến khí quyển áp suất/nhiệt độ **BMP280**, module truyền thông vô tuyến **LoRa 433 MHz** và module định vị **GNSS L76X**.
-5. **Bước 5 - Khám phá Tầng Đỉnh & Tải trọng Viễn thám (Tầng 3: Camera & Anten):**
-   - Quan sát cụm camera viễn thám **OV2640 2 Megapixel** hướng qua lỗ khoét tròn trên tấm nắp đỉnh nhôm, cơ cấu cuộn lá thép anten thước cuộn 433 MHz và dây cước giữ nhiệt bung anten (Burn-wire).
+   - Phóng to vào tầng bo `EPS_v1.2`. Quan sát vi điều khiển **ESP32-WROOM-32**, mạch sạc **TP4056**, mạch tăng áp **CKCS BS01** màu đen, chip đo dung lượng pin **MAX17048**, cổng **USB Type-C (`J1`)** / công tắc **`U4`/`U8`** (nhìn qua cửa sổ **Mặt Sau `-Y`**) và các giắc nguồn **`BAT`**, **`SOLAR`**, **`RDS`**. Khối pin sạc **Li-Po 3.7V** nằm gọn trong khay pin ở khoảng giữa mặt đáy và bo `EPS`.
+4. **Bước 4 - Khám phá Tầng Bo mạch Giữa & Bo Mở rộng (Tầng 2 & Tầng 3):**
+   - Nhấp chọn cảm biến quán tính 6 trục **MPU6500**, từ kế **GY-271**, cảm biến khí áp/nhiệt độ **BMP280** và module thu phát vô tuyến **LoRa E32/AS32 433 MHz** có đầu SMA ngang hàng lỗ **`Ø15 mm`** ở **Mặt Sau (`-Y`)** để anten 170 mm cắm trực tiếp từ ngoài vào. Phía trên là tầng bo mở rộng **`extra_board_v1.1`**.
+5. **Bước 5 - Khám phá Mặt Trước (`+Y`) & Mặt Trên (`+Z`):**
+   - Quan sát tại **Mặt Trước (`+Y`, tấm `rear_nothing`)**: cụm **Camera OV2640** kèm **đèn Flash LED** và module định vị **GNSS L76X** (anten gốm đặt vừa khít cửa sổ mặt trước), với ngàm giữ camera **`hold_camera`** được giấu kín hoàn toàn bên trong thân vệ tinh.
+   - Quan sát tại **Mặt Trên (`+Z`, nắp `top`)**: công tắc hành trình tách phóng **`RDS`** và chốt đỏ **RBF (`Body`)** cắm từ ngoài vào trong (`-Y → +Y`).
 6. **Bước 6 - Báo cáo Kết quả & Đối chiếu Bảng Thông số:**
    - Điền đầy đủ các thông số điện áp hoạt động, dòng điện tiêu thụ và giao thức truyền thông của từng linh kiện vào Báo cáo Thực hành Lab 0 theo mẫu quy định.

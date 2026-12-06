@@ -1,365 +1,323 @@
-﻿# TÀI LIỆU HƯỚNG DẪN LẮP RÁP LINH KIỆN VÀ TÍCH HỢP VỆ TINH PTIT CUBESAT 1.2U
+# TÀI LIỆU HƯỚNG DẪN LẮP RÁP LINH KIỆN VÀ TÍCH HỢP VỆ TINH PTIT CUBESAT 1.2U
 
-**Phiên bản tài liệu:** 1.1 (Đã cập nhật CAD tấm Solar Cell `110 × 80 mm` trên mặt `+X`)  
+**Phiên bản tài liệu:** 2.1 (Đồng bộ CAD 3D 1.2U hoàn chỉnh: Solar `-X`, CAM+Flash+GPS Mặt Trước `+Y`, Ngàm Camera ẩn, Anten SMA trực tiếp lỗ `-Y`, Khay pin giữa Đáy–EPS, RBF cắm ngoài vào, Vít 4 cạnh & Spacer đồng, `BAT/SOLAR/RDS`)  
 **Hệ thống áp dụng:** PTIT CubeSat 1.2U (Bo nguồn & OBC `EPS_v1.2`, Bo cảm biến & truyền thông `sensor1`, Bo mở rộng `extra_board_v1.1`, Khung cơ khí 1.2U + Tấm Solar Cell `110 × 80 mm`)  
-**Nguồn thiết kế kỹ thuật:** Thư mục `file/` (`assembly-Assembly_1,2U.step`, `solar_cell_110x80.step`, `assembly-Assembly_1,2U_with_solar_110x80.step`, `eps.step`, `sensor.step`, `extra.step`, `all.step`, `all-Assembly.step`) và thư mục `pcb/` (`EPS_v1.2`, `sensor1`, `extra_board_v1.1`)  
-**Kho hình ảnh minh họa:** Toàn bộ 16 hình ảnh trong tài liệu được tổng hợp tại thư mục `https://raw.githubusercontent.com/PTITCube/PTITCube-Figs/main/png/` (`fig_01_*.png` đến `fig_16_*.png`).
+**Nguồn thiết kế kỹ thuật:** Thư mục `cad/` (`01_structure/`, `02_pcb_3d/`, `03_pcb_components/`, `04_peripherals/`, `05_hardware_and_wiring/`), `file/` và `pcb/` (`EPS_v1.2`, `sensor1`, `extra_board_v1.1`)  
+**Kho hình ảnh minh họa:** Toàn bộ hình ảnh CAD 3D từng bước (`step_*.png`) và sơ đồ tích hợp mới nhất (`fig_*.png`) được tổng hợp tại `https://raw.githubusercontent.com/PTITCube/PTITCube-Figs/main/png/`.
 
 ---
 
 ## Mục lục
 
 1. [Tổng quan Hệ thống & Kiến trúc PTIT CubeSat 1.2U](#1-tổng-quan-hệ-thống--kiến-trúc-ptit-cubesat-12u)
-2. [Chuẩn bị Dụng cụ, Vật tư & Nguyên tắc An toàn ESD](#2-chuẩn-bị-dụng-cụ-vật-tư--nguyên-tắc-an-toàn-esd)
-3. [Lắp ráp Bo mạch Nguồn & Máy tính trung tâm — EPS_v1.2](#3-lắp-ráp-bo-mạch-nguồn--máy-tính-trung-tâm--eps_v12)
-4. [Lắp ráp Bo mạch Cảm biến & Truyền thông — sensor1](#4-lắp-ráp-bo-mạch-cảm-biến--truyền-thông--sensor1)
-5. [Lắp ráp Bo mạch Mở rộng Người dùng — extra_board_v1.1 & Bus hệ thống 2×16](#5-lắp-ráp-bo-mạch-mở-rộng-người-dùng--extra_board_v11--bus-hệ-thống-216)
-6. [Xếp chồng Cụm Bo mạch & Lắp ráp Kết cấu Cơ khí CubeSat 1.2U](#6-xếp-chồng-cụm-bo-mạch--lắp-ráp-kết-cấu-cơ-khí-cubesat-12u)
+2. [Chuẩn bị Kit, Hệ thống Jump cái trên các Tầng PCB dưới & An toàn ESD](#2-chuẩn-bị-kit-hệ-thống-jump-cái-trên-các-tầng-pcb-dưới--an-toàn-esd)
+3. [Lab 1 & Lab 2 — Lắp cắm & Đo kiểm Bo Nguồn & OBC (`EPS_v1.2`)](#3-lab-1--lab-2--lắp-cắm--đo-kiểm-bo-nguồn--obc-eps_v12)
+4. [Lab 3 & Lab 4 — Lắp cắm Bo Cảm biến & Truyền thông (`sensor1`)](#4-lab-3--lab-4--lắp-cắm-bo-cảm-biến--truyền-thông-sensor1)
+5. [Lab 5 — Sử dụng Bo Mở rộng (`extra_board_v1.1`) & Bus hệ thống `2×16`](#5-lab-5--sử-dụng-bo-mở-rộng-extra_board_v11--bus-hệ-thống-216)
+6. [Lab 6 — Xếp chồng Cụm Bo mạch & Lắp ráp Kết cấu Cơ khí CubeSat 1.2U](#6-lab-6--xếp-chồng-cụm-bo-mạch--lắp-ráp-kết-cấu-cơ-khí-cubesat-12u)
 7. [Kiểm tra Nghiệm thu Tích hợp (AIT — Assembly, Integration & Test)](#7-kiểm-tra-nghiệm-thu-tích-hợp-ait--assembly-integration--test)
 
 ---
 
 ## 1. Tổng quan Hệ thống & Kiến trúc PTIT CubeSat 1.2U
 
-Hệ thống vệ tinh giáo dục và thử nghiệm **PTIT CubeSat 1.2U** được thiết kế theo kiến trúc mô-đun hóa gồm **01 khung cơ khí 1.2U** (kích thước tổng thể `124.0 × 124.0 × 150.0 mm`) chứa bên trong **03 bo mạch chuẩn hóa kích thước `80.0 × 80.0 × 1.6 mm`** xếp chồng đồng trục thông qua thanh Bus 32 chân (`2×16`, bước chân `2.54 mm`) và 4 trụ đỡ M3 tại 4 góc (`Ø3.2 mm`, khoảng cách tâm-tâm `71.0 × 71.0 mm`).
+Hệ thống vệ tinh giáo dục và thực hành **PTIT CubeSat 1.2U** được thiết kế theo triết lý **lắp cắm mô-đun không hàn (Plug-and-Play)** tương tự bộ huấn luyện HEPTA-SAT: toàn bộ linh kiện dán SMD, cổng USB-C, khe thẻ nhớ MicroSD, công tắc gạt, giắc JST và các hàng **Jump cái (Female Headers) / Đế IC** đều đã được gia công hàn sẵn trên mạch in. Học viên và kỹ sư thực hiện lắp ráp từng phân hệ thông qua thao tác **cắm module lên Jump cái**, **cắm dây cáp kết nối**, **xếp chồng 3 tầng bo** và **lắp ghép khung cơ khí 1.2U**.
 
 ![Hình 1: Tổng quan kết cấu vệ tinh PTIT CubeSat 1.2U và hệ trục tọa độ](https://raw.githubusercontent.com/PTITCube/PTITCube-Figs/main/png/fig_01_system_overview_axes.png)
-*Hình 1: Mô hình 3D tổng thể PTIT CubeSat 1.2U, hệ trục tọa độ thân vệ tinh (`+X`, `+Y`, `+Z`) và thông số thiết kế cơ bản.*
+*Hình 1: Mô hình 3D tổng thể PTIT CubeSat 1.2U (`124 × 124 × 150 mm`), hệ trục tọa độ thân vệ tinh (`+X`, `+Y`, `+Z`) và thông số thiết kế cơ bản.*
 
 ### 1.1. Quy ước Hệ trục Tọa độ & Bố trí Các mặt
 
-| Mặt vệ tinh | Trục tọa độ | Chi tiết cơ khí tương ứng (`assembly-Assembly_1,2U.step`) | Chức năng lắp đặt chính |
+| Mặt vệ tinh | Trục tọa độ | Chi tiết cơ khí tương ứng (`cad/01_structure/`) | Chức năng lắp đặt chính |
 |---|---|---|---|
-| **Mặt trên (Top)** | `+Z` | `top` (`124×124×16.2 mm`) + `Body` (`10.3×24.2×4.0 mm`) | Khe cài chốt an toàn trước khi bay **RBF** (`Body`), cửa sổ thông thoáng cho GPS / anten |
-| **Mặt đáy (Bottom)** | `-Z` | `bottom` (`124×124×13.3 mm`) + `battery` (`80.5×79.5×11.0 mm`) | 4 gối đỡ cụm 3 bo mạch (`±35.5 mm`) và khay chứa khối pin Li-ion bên dưới |
-| **Mặt trước (Front)** | `-Y` | `front` (`124×20.3×150.0 mm`) | Cửa sổ mở bảo trì: tiếp cận cổng USB Type-C, nút gạt `POWER` / `SOURCE` trên bo EPS |
-| **Mặt sau (Rear)** | `+Y` | `rear_nothing` (`124×20.3×150.0 mm`) + `hold camera` (`16×10×72.5 mm`) | Cửa sổ quang học và giá đỡ cố định module Camera (`hold camera`) |
-| **Mặt phải (Right)** | `+X` | `right_fix002` (`2.0×110×124 mm`) + `solar_cell_110x80` (`110×80 mm`) | Lắp tấm Solar Cell (`110 × 80 mm`) nối dây vào giắc `SOLAR1` |
-| **Mặt trái (Left)** | `-X` | `left` (`2.3×110×124 mm`) | Vách hông gia cường kết cấu bên trái |
+| **Mặt trên (Top)** | `+Z` | `top` (`124×124×16.2 mm`) + `Body_RBF_pin` (`10.3×24.2×4.0 mm`) | Khe cài chốt an toàn **RBF** (`Body`) cắm từ ngoài vào trong đè lên công tắc hành trình `SS-5GL` (`RDS`) |
+| **Mặt đáy (Bottom)** | `-Z` | `bottom` (`124×124×13.3 mm`) + `battery` (`80.5×79.5×11.0 mm`) | Mặt đáy đỡ cột spacer; khay chứa pin Li-ion (`battery`) đặt **bên trong** ở khoảng giữa mặt đáy và bo `EPS` (cách đều `~20.45 mm` bởi spacer `28.45 mm` dưới & `20.45 mm` trên) |
+| **Mặt trước (Front)** | `+Y` | `rear_nothing` (`124×20.3×150.0 mm`) + `hold_camera` (`16×10×72.5 mm`) | Logo PTIT CubeSat, **Camera OV2640 + Đèn Flash LED** (`5×5 mm`) + **Module GNSS L76X** (anten gốm `24.6×24.6 mm`), ngàm `hold_camera` giấu kín bên trong |
+| **Mặt sau (Rear)** | `-Y` | `front` (`124×20.3×150.0 mm`) | Cửa sổ bảo trì tiếp cận cổng `USB Type-C (J1)` & công tắc `POWER`/`SOURCE`, kèm **lỗ tròn `Ø15 mm`** để cắm thẳng anten LoRa 170 mm vào đầu **SMA** |
+| **Mặt phải (Right)** | `-X` | `right_panel` (`2.0×110×124 mm`) + `solar_cell_110x80` (`110×80 mm`) | Nằm bên phải khi nhìn từ Mặt Trước (`+Y`); lắp tấm Solar Cell (`110 × 80 mm`) nối dây vào giắc `SOLAR` |
+| **Mặt trái (Left)** | `+X` | `left` (`2.3×110×124 mm`) | Vách hông khung xương gia cường nằm bên trái khi nhìn từ Mặt Trước (`+Y`) |
 
 ### 1.2. Bản vẽ Phân rã Toàn bộ Hệ thống (Exploded Assembly View)
 
 ![Hình 2: Bản vẽ phân rã toàn bộ hệ thống PTIT CubeSat 1.2U](https://raw.githubusercontent.com/PTITCube/PTITCube-Figs/main/png/fig_02_system_exploded_view.png)
 *Hình 2: Bản vẽ phân rã 3D toàn bộ 10 chi tiết cơ khí (gồm tấm Solar Cell `110×80 mm`) và cụm 3 tầng bo mạch (`EPS_v1.2` → `sensor1` → `extra_board_v1.1`).*
 
-### 1.3. Danh mục Phân hệ & Thứ tự Xếp chồng
+### 1.3. Kiến trúc 3 Tầng Bo mạch Chuẩn hóa (`80 × 80 mm`)
 
-1. **Tầng 1 (Dưới cùng) — Bo `EPS_v1.2` (Electrical Power System & On-Board Computer):** Quản lý sạc pin Li-ion (USB Type-C / Solar), bảo vệ pin, tăng áp `5V`, hạ áp phụ `3.3V` (`3V3_source`), giám sát pin qua I2C (`MAX17048`), lưu trữ MicroSD (`SPI`) và điều khiển trung tâm (`ESP32-DevKit-M1`).
-2. **Tầng 2 (Giữa) — Bo `sensor1` (Sensor & Communication Board):** Tập hợp cảm biến khí áp/nhiệt độ (`GY-BMP280`), IMU 6 trục (`MPU6500`), la bàn từ trường 3 trục (`GY-271`), bộ thu phát vô tuyến LoRa (`AS32 / E32-TTL-100` + anten SMA), IC ghép kênh UART (`74HC4066N`) và 2 giắc ngoại vi 4 chân `J2 (GPS)` & `J3 (CAM)`.
-3. **Tầng 3 (Trên cùng) — Bo `extra_board_v1.1` (User Expansion Board):** Bo mạch mở rộng dạng breadboard hàn sẵn cho người dùng phát triển tải nhiệm vụ (payload), đưa sẵn nguồn `5V`, `3.3V`, `GND` và các đường `I2C / SPI / UART / GPIO` lên thanh breakout `J2`.
+1. **Tầng 1 (Dưới cùng) — Bo `EPS_v1.2` (OBC & Electrical Power System):** Tích hợp sẵn mạch bảo vệ/đóng cắt SMD, USB-C, khe MicroSD, công tắc, giắc JST và **6 cụm Jump cái** để cắm `ESP32`, `TP4056`, `CKCS BS01`, `Mini360`, `MAX17048` và ghép dọc qua `Bus 2×16 (J4)`.
+2. **Tầng 2 (Giữa) — Bo `sensor1` (Sensor & Communication Board):** Tích hợp sẵn giắc `J2 (GPS)`, `J3 (CAM)`, **5 dãy Jump cái**, **1 đế IC DIP-14** và **Jump cái Bus `2×16 (J1)`** để cắm `GY-BMP280`, `MPU6500`, `GY-271`, `LoRa AS32/E32` và `74HC4066N`.
+3. **Tầng 3 (Trên cùng) — Bo `extra_board_v1.1` (User Mission Board):** Hàn sẵn toàn bộ dãy Jump cái dạng breadboard (`a–h`), thanh breakout `J2`, thanh `GND (D1)` và thanh nguồn `+/- (J7, J8)` để cắm thử nghiệm tải nhiệm vụ mới bằng dây jump.
 
 ---
 
-## 2. Chuẩn bị Dụng cụ, Vật tư & Nguyên tắc An toàn ESD
+## 2. Chuẩn bị Kit, Hệ thống Jump cái trên các Tầng PCB dưới & An toàn ESD
 
-### 2.1. Dụng cụ lắp ráp cần thiết
+### 2.1. Hệ thống Jump cái (Female Headers) & Đế cắm trên 2 Tầng PCB dưới
+
+Để loại bỏ hoàn toàn thao tác hàn khi học viên lắp ráp và giúp tháo/lắp kiểm tra từng module dễ dàng trong quá trình thực hành Lab, hai tầng bo mạch phía dưới (`EPS_v1.2` và `sensor1`) được gia công hàn sẵn đầy đủ linh kiện dán SMD, cổng `USB-C`, khe `MicroSD (P1)`, giắc JST, các dãy **Jump cái bước `2.54 mm`** và **Đế IC** như hai ảnh CAD nền bên dưới:
+
+![Bo nền EPS_v1.2 đã hàn sẵn SMD, JST và toàn bộ Jump cái đen E1–E5, Bus J4](https://raw.githubusercontent.com/PTITCube/PTITCube-Figs/main/png/step_01a_eps_base_ready.png)
+![Bo nền sensor1 đã hàn sẵn SMD, JST J2/J3, Bus J1, Jump cái S1–S4 và đế DIP-14 S5](https://raw.githubusercontent.com/PTITCube/PTITCube-Figs/main/png/step_03a_sensor_base_ready.png)
+*Hình: Trạng thái bo nền `EPS_v1.2` (`E1–E6`) và `sensor1` (`S1–S6`) với toàn bộ linh kiện dán SMD, cổng JST và jump cái đen có lỗ cắm `2.54 mm` hàn sẵn.*
+
+#### Bảng tổng hợp Jump cái bổ sung cho các tầng PCB dưới
+
+| Tầng PCB | Mã vị trí | Quy cách Jump cái / Đế cắm (`2.54 mm`) | SL | Module cắm tương ứng | Bài Lab |
+|---|---|---|---:|---|---|
+| **Tầng 1 (`EPS_v1.2`)** | `E1` | **Jump cái `1×15`** (Female Header) | 2 | Vi điều khiển `U1 (ESP32-DevKit-M1)` | Lab 1 |
+| **Tầng 1 (`EPS_v1.2`)** | `E2` | **Jump cái 6 chân** (`2×(1×2) + 2×(1×1)`) | 1 bộ | Module sạc Li-ion `D4 (TP4056)` | Lab 2 |
+| **Tầng 1 (`EPS_v1.2`)** | `E3` | **Jump cái `1×2` (`VIN/GND/VOUT/GND`)** | 4 cụm | Module tăng áp 5V `U3 (CKCS BS01 — PCB đen)` | Lab 2 |
+| **Tầng 1 (`EPS_v1.2`)** | `E4` | **Jump cái `1×2`** (Female Header) | 2 | Module hạ áp 3.3V `U2 (Mini360)` | Lab 2 |
+| **Tầng 1 (`EPS_v1.2`)** | `E5` | **Jump cái `1×6` + Jump cái `1×2`** | 1 bộ | Module đo dung lượng pin `U7 (MAX17048)` | Lab 2 |
+| **Tầng 1 (`EPS_v1.2`)** | `E6 (J4)` | **Jump cái xếp chồng chân dài `2×16`** | 1 | Bus hệ thống 32 chân nối lên `sensor1` | Lab 3 |
+| **Tầng 2 (`sensor1`)** | `S1` | **Jump cái `1×6`** (Female Header) | 1 | Cảm biến áp suất `U1 (GY-BMP280)` | Lab 3 |
+| **Tầng 2 (`sensor1`)** | `S2` | **Jump cái `1×10`** (Female Header) | 1 | Cảm biến quán tính `U2 (MPU6500/9250)` | Lab 3 |
+| **Tầng 2 (`sensor1`)** | `S3` | **Jump cái `1×5`** (Female Header) | 1 | La bàn từ trường 3 trục `U3 (GY-271)` | Lab 3 |
+| **Tầng 2 (`sensor1`)** | `S4` | **Jump cái `1×7` + Jump cái `1×3`** | 1 bộ | Module LoRa `U6 (AS32 / E32-TTL-100)` | Lab 4 |
+| **Tầng 2 (`sensor1`)** | `S5` | **Đế IC `DIP-14`** (IC Socket 14 chân) | 1 | IC ghép kênh UART `U8 (74HC4066N)` | Lab 4 |
+| **Tầng 2 (`sensor1`)** | `S6 (J1)` | **Jump cái xếp chồng chân dài `2×16`** | 1 | Bus 32 chân nối xuống `EPS` & lên `Extra` | Lab 3 & 5 |
+
+> **GHI CHÚ VỀ CÁC LINH KIỆN ĐÃ GIA CÔNG SẴN (KHÔNG CẦN HÀN):**
+> Toàn bộ linh kiện dán SMD (`R3–R12`, `C1–C2`, diode `D3 SS14`, MOSFET `U5 AO3401`, optocoupler `U6 PC817`), cổng `USB Type-C (J1)`, khe thẻ nhớ `MicroSD (P1)`, 2 công tắc trượt (`U4`, `U8`), các giắc `JST-GH` (`BAT`, `RDS`, `SOLAR`, `J2`, `J3`) và toàn bộ các dãy **Jump cái** trên cả 3 bo mạch đã được hàn hoàn thiện trước khi bàn giao kit thực hành.
+
+### 2.2. Dụng cụ lắp ráp & kiểm tra cần thiết (Không dùng mỏ hàn)
 
 | Nhóm dụng cụ | Chi tiết | Mục đích sử dụng |
 |---|---|---|
-| **Kiểm tra & hiệu chỉnh** | Đồng hồ vạn năng (DMM), nguồn cấp DC phòng thí nghiệm (`5V`) hoặc cáp USB Type-C | Đo kiểm tra thông mạch/ngắn mạch và kiểm tra điện áp `3.30V` / `5.0V` |
-| **Lắp ráp cơ khí** | Tua-vít lục giác / chữ thập cỡ M3 & M2, kìm mũi nhọn, cờ-lê nhỏ giữ trụ lục giác M3 | Lắp 4 cột trụ Spacer M3, cố định khung 1.2U, tấm pin mặt trời & giá đỡ camera |
-| **Vật tư cơ khí phụ** | 8× Trụ đồng Spacer M3 đực-cái (`L ≈ 16.5 mm`), 4× Trụ M3 cố định đáy (`L ≈ 10 mm`), bộ ốc vít & đai ốc M3 | Liên kết 3 tầng bo mạch và cố định 6 mặt khung cơ khí |
+| **Đo kiểm điện** | Đồng hồ vạn năng (DMM), nguồn thử DC `5.0V` (hoặc cáp USB-C), bộ dây jump cắm test đực-đực / đực-cái | Chỉnh áp `3.30V` cho `Mini360`, đo kiểm điện áp trên Jump cái Bus `J4`, thử mạch mở rộng trên `extra_board` |
+| **Lắp ráp cơ khí** | Tua-vít 4 cạnh (bake Phillips `+`) cỡ `M3` & `M2.5`, tua-vít nhỏ 2 cạnh (chỉnh biến trở `Mini360`), kìm mũi nhọn | Siết trụ Spacer đồng M3 & 36 vít 4 cạnh vàng đồng, lắp 6 mặt khung 1.2U, giá `hold_camera` ẩn & tấm `Solar Cell` |
+| **Vật tư cơ khí** | Hệ trụ đồng Spacer M3 5 tầng (`28.45 mm`, `20.45 mm`, `19.0 mm`, `17.0 mm`, `31.57 mm`), bộ 36 vít 4 cạnh vàng đồng (`M3 × 10/9/5.5 mm`, `M2.5 × 7.5 mm`) | Treo khay pin ở giữa, nâng 3 tầng bo ngang lỗ anten SMA và cố định toàn bộ kết cấu cơ khí |
 
-### 2.2. Nguyên tắc An toàn Bắt buộc
+### 2.3. Nguyên tắc An toàn Bắt buộc
 
 > **CẢNH BÁO AN TOÀN ĐIỆN & TĨNH ĐIỆN (ESD):**
-> - Đeo vòng tay chống tĩnh điện hoặc chạm tay xả tĩnh điện trước khi cầm `ESP32`, cảm biến I2C (`BMP280`, `MPU6500`, `GY-271`), `MAX17048` và `74HC4066N`.
-> - **Tuyệt đối không cấp nguồn pin hoặc USB trong lúc đang tháo lắp chồng bo mạch hoặc cắm dây cáp.**
-> - **Kiểm tra điện áp đầu ra của mạch hạ áp `Mini360 (U2)` ở mức `3.30V`** trước khi cấp nguồn cho cụm cảm biến I2C và Camera.
-> - **Không bật phát LoRa (`U6`) khi chưa vặn chặt anten SMA** để tránh hỏng tầng khuếch đại công suất RF.
+> - Xả tĩnh điện tay trước khi cầm `ESP32`, các cảm biến I2C (`BMP280`, `MPU6500`, `GY-271`), `MAX17048` và IC `74HC4066N`.
+> - **Luôn gạt công tắc `U4 (POWER) = OFF` và ngắt nguồn USB/Pin trước khi cắm hoặc rút bất kỳ module nào ra khỏi Jump cái.**
+> - **Bắt buộc kiểm tra/chỉnh điện áp đầu ra của `Mini360 (U2)` về đúng `3.30V ± 0.05V` TRƯỚC KHI CẮM lên bo `EPS_v1.2`** — điện áp vượt `3.6V` sẽ làm cháy cảm biến 3.3V và Camera!
+> - **Vặn chặt anten SMA vào module LoRa `U6` trước khi cấp nguồn phát RF.**
 
 ---
 
-## 3. Lắp ráp Bo mạch Nguồn & Máy tính trung tâm — `EPS_v1.2`
+## 3. Lab 1 & Lab 2 — Lắp cắm & Đo kiểm Bo Nguồn & OBC (`EPS_v1.2`)
 
-![Hình 3: Tổng quan Bo mạch EPS_v1.2](https://raw.githubusercontent.com/PTITCube/PTITCube-Figs/main/png/fig_03_eps_pcb_overview.png)
-*Hình 3: Bố trí mặt trên (`F.Cu`), mặt dưới (`B.Cu`) và mô hình 3D hoàn chỉnh của bo `EPS_v1.2` (`80 × 80 mm`).*
+### 3.1. Danh mục Linh kiện Thao tác Lắp cắm trên Bo `EPS_v1.2` (Không bao gồm SMD hàn sẵn)
 
-### 3.1. Danh mục Linh kiện Bo `EPS_v1.2` (BOM từ `EPS_v1.2.kicad_sch`)
-
-| STT | Ký hiệu | Giá trị / Mã linh kiện | Footprint / Quy cách | Mặt lắp | SL | Chức năng chính |
-|---:|---|---|---|---|---:|---|
-| 1 | `P1` | `ST-TF-003A` | Socket MicroSD TF V3 (SMD) | **B.Cu** | 1 | Khe thẻ nhớ MicroSD (SPI) |
-| 2 | `R3, R4, R5, R6` | `10kΩ` | `RES1206` (SMD) | **B.Cu** | 4 | Điện trở kéo lên (pull-up) bus SPI MicroSD |
-| 3 | `C1` | `0.1µF` | `CC1206` (SMD) | **B.Cu** | 1 | Tụ lọc nguồn 3.3V cho MicroSD |
-| 4 | `C2` | `0.1µF / 10µF` (`CC0603`) | `CC0603` (SMD) | **B.Cu** | 1 | Tụ khử nhiễu cao tần cho MicroSD |
-| 5 | `SOLAR1` | `JST_2pin_1.25mm` | `SM02B-GHS-TB` (SMD) | **B.Cu** | 1 | Cổng nối tấm pin mặt trời (`Pin1:-`, `Pin2:+`) |
-| 6 | `J1` | `USB_Type_C` (`USB4125-GF-A`) | `USB_Type_c` (SMD/THT) | F.Cu | 1 | Cổng sạc nguồn 5V USB Type-C |
-| 7 | `R8, R11` | `5.1kΩ` | `RES1206` (SMD) | F.Cu | 2 | Điện trở cấu hình chân `CC1/CC2` USB-C |
-| 8 | `D3` | `SS14` | `Diode_SMD:D_SMA` | F.Cu | 1 | Diode Schottky chống dòng ngược 1A/40V |
-| 9 | `U5` | `AO3401` | `SOT-23-3` (SMD) | F.Cu | 1 | P-MOSFET đóng cắt nguồn vào Buck 3.3V |
-| 10 | `U6` | `PC817X3NIP1B` | `PC817` (SMD 4 chân) | F.Cu | 1 | Optocoupler cách ly điều khiển U5 |
-| 11 | `R9` | `1kΩ` | `RES0603` (SMD) | F.Cu | 1 | Điện trở tải/hạn dòng transistor PC817 |
-| 12 | `R10` | `10kΩ` | `RES0603` (SMD) | F.Cu | 1 | Điện trở kéo cực Gate của MOSFET AO3401 |
-| 13 | `R12` | `220Ω` | `RES0603` (SMD) | F.Cu | 1 | Điện trở hạn dòng LED đầu vào PC817 |
-| 14 | `BAT1, RDS1` | `JST_2pin_1.25mm` | `SM02B-GHS-TB` (SMD) | F.Cu | 2 | Giắc Pin Li-ion (`BAT1`) & Công tắc tách (`RDS1`) |
-| 15 | `D4` | `TP4056 Type-C Module` | Module 6 pad hàn | F.Cu | 1 | Mạch sạc Li-ion 1S & bảo vệ xả (DW01+8205A) |
-| 16 | `U3` | `CKCS_BS01` | Module Boost 5V (4 chân) | F.Cu | 1 | Mạch tăng áp lên `5.0V` cấp `VIN` |
-| 17 | `U2` | `DSN-Mini-360` | Module Buck 3.3V (4 chân) | F.Cu | 1 | Mạch hạ áp `5V → 3.30V` (`3V3_source`) |
-| 18 | `U7` | `MAX17048 Module` | Module 6+2 chân | F.Cu | 1 | IC đo điện áp & % dung lượng pin qua I2C |
-| 19 | `U4, U8` | `SS-12D00G3` | Công tắc trượt SPDT (THT) | F.Cu | 2 | `U4`: `POWER (OFF/ON)`; `U8`: `SOURCE (WIRE/SOLAR)` |
-| 20 | `U1` | `ESP32-DevKit-M1` | 2×15 chân (`2.54 mm`) | F.Cu | 1 | Vi điều khiển trung tâm OBC |
-| 21 | `J4` | `JUMP2X16` | Stacking Header `2×16` chân dài | F.Cu | 1 | Thanh Bus kết nối 3 tầng bo mạch |
+| STT | Ký hiệu | Tên Module / Linh kiện cắm lắp | Vị trí Jump cái / Cổng | SL | Bài Lab |
+|---:|---|---|---|---:|---|
+| 1 | `U1` | Vi điều khiển `ESP32-DevKit-M1` (30 chân) | `E1` — 2× Jump cái `1×15` | 1 | Lab 1 |
+| 2 | `MicroSD` | Thẻ nhớ MicroSD (định dạng FAT32) | Khe `P1` (mặt dưới, hàn sẵn) | 1 | Lab 1 |
+| 3 | `D4` | Module sạc Li-ion `TP4056 Type-C` (6 chân đực) | `E2` — Jump cái 6 chân | 1 | Lab 2 |
+| 4 | `U3` | Module tăng áp 5V `CKCS BS01` (PCB đen) | `E3` — Jump cái `1×2` | 1 | Lab 2 |
+| 5 | `U2` | Module hạ áp 3.3V `DSN-Mini-360` | `E4` — Jump cái `1×2` | 1 | Lab 2 |
+| 6 | `U7` | Module đo dung lượng pin `MAX17048` (6+2 chân) | `E5` — Jump cái `1×6` + `1×2` | 1 | Lab 2 |
+| 7 | `BAT / RDS / SOLAR` | Cáp Pin Li-ion 1S, Công tắc tách RDS, Cáp Solar | Giắc `JST-GH 2P` (hàn sẵn) | 3 | Lab 2 & 6 |
 
 ---
 
-### 3.2. Bước 2.1 — Kiểm tra Linh kiện Dán Mặt dưới (`B.Cu`) và Mạch phụ trợ Mặt trên (`F.Cu`)
+### 3.2. Lab 1 — Cắm Thẻ nhớ `MicroSD`, Vi điều khiển `ESP32` & Kiểm tra Bo `EPS_v1.2`
 
-Kiểm tra trực quan các linh kiện đã được lắp sẵn trên bo mạch `EPS_v1.2` trước khi kết nối ngoại vi:
-
-![Hình 4: Vị trí linh kiện dán mặt dưới và mạch phụ trợ Bo EPS_v1.2](https://raw.githubusercontent.com/PTITCube/PTITCube-Figs/main/png/fig_04_eps_smd_bottom_assembly.png)
-*Hình 4: Vị trí khe thẻ nhớ `P1`, cụm `R3–R6`/`C1–C2`, cổng `SOLAR1`, `USB-C (J1)`, diode `D3` và cụm đóng cắt `U5/U6`.*
-
-1. **Mặt dưới (`B.Cu`) — Cụm thẻ nhớ MicroSD & Giắc Solar:**
-   - Kiểm tra cụm điện trở kéo `R3–R6` (`10kΩ`), tụ lọc `C1, C2` và khe thẻ `P1 (ST-TF-003A)` ở mép trên bo mạch.
-   - Kiểm tra giắc `SOLAR1` (`JST-GH 2P 1.25 mm`) ở mép trái mặt dưới, đảm bảo chân cắm chắc chắn, không cong vênh.
-2. **Mặt trên (`F.Cu`) — Cổng USB-C, Diode chống ngược & Mạch đóng cắt nguồn phụ:**
-   - Kiểm tra cổng `J1 (USB Type-C)`, diode Schottky `D3 (SS14)` (vạch cực Cathode hướng sang trái) và cụm đóng cắt nguồn phụ (`U5 AO3401`, `U6 PC817`).
-
----
-
-### 3.3. Bước 2.2 — Lắp ráp 4 Module Nguồn (`TP4056`, `CKCS BS01`, `Mini360`, `MAX17048`)
-
-![Hình 5: Lắp ráp các Module Nguồn trên Bo EPS_v1.2](https://raw.githubusercontent.com/PTITCube/PTITCube-Figs/main/png/fig_05_eps_power_modules.png)
-*Hình 5: Định vị 4 module nguồn bằng khung nét đứt trên PCB `EPS_v1.2` kèm ảnh 3D tách riêng và bảng thông số kỹ thuật.*
-
-1. **Module Hạ áp `U2 (Mini360)`:** Đảm bảo điện áp đầu ra ở mức **`3.30V ± 0.05V`** và lắp đúng chiều mũi tên `VIN → VOUT` trên silkscreen (`Buck Converter`).
-2. **Module Sạc `D4 (TP4056)`:** Gắn trong khung `Battery Charger`, cổng USB hướng lên trên (phía cổng `J1`).
-3. **Module Tăng áp `U3 (CKCS BS01)`:** Gắn trong khung `Boost Converter` ở góc dưới bên trái.
-4. **Module Giám sát Pin `U7 (MAX17048)`:** Gắn tại góc dưới bên phải bo mạch.
+1. **Cắm thẻ nhớ `MicroSD` vào khe `P1` (Mặt dưới `EPS_v1.2`):** Lật mặt dưới bo `EPS_v1.2` (kiểm tra sẵn khe `ST-TF-003A P1` và 4 điện trở kéo SMD), đẩy nhẹ thẻ nhớ MicroSD (đã format `FAT32`) từ mép ngoài vào khe `P1` cho tới khi khớp lẫy giữ (nên cắm sẵn trước khi lắp bo vào khung cơ khí).
+   ![Cắm thẻ nhớ MicroSD vào khe P1 mặt dưới EPS_v1.2](https://raw.githubusercontent.com/PTITCube/PTITCube-Figs/main/png/step_03_microsd_p1.png)
+2. **Cắm Vi điều khiển `U1 (ESP32-DevKit-M1)` vào `E1`:**
+   - Gạt công tắc `U4 (POWER) = OFF` (gạt trái). Căn thẳng cả 2 hàng 15 chân của `ESP32` vào 2 hàng Jump cái đen `E1 (1×15)` trên bo EPS.
+   - **Kiểm tra đúng chiều:** cổng Micro-USB và cặp chân `3V3 / VIN` hướng **lên cạnh TRÊN** của PCB; cặp chân `D23 / EN` hướng xuống phía **DƯỚI**, đầu ăng-ten PCB hướng xuống vùng bo trống rồi ấn thẳng đứng.
+   ![Hướng dẫn cắm ESP32-DevKit-M1 lên E1](https://raw.githubusercontent.com/PTITCube/PTITCube-Figs/main/png/step_01b_obc_esp32_exploded.png)
+3. **Kiểm tra độ khít chân OBC trên `EPS_v1.2`:** Quan sát dọc hai bên đế `E1` đảm bảo đủ 30 chân lọt khít hoàn toàn và giữ trống `E2..E5` cho Lab 2.
+   ![Hoàn tất cắm ESP32 trên bo EPS_v1.2](https://raw.githubusercontent.com/PTITCube/PTITCube-Figs/main/png/step_01c_obc_esp32_installed.png)
+4. **Quy ước 2 công tắc (đã hàn sẵn):** `U4 (POWER)` gạt **TRÁI = OFF** / **PHẢI = ON**; `U8 (SOURCE)` gạt **TRÁI = WIRE** (sạc USB-C `J1`) / **PHẢI = SOLAR**.
 
 ---
 
-### 3.4. Bước 2.3 — Lắp Vi điều khiển `ESP32`, Công tắc trượt, Giắc `JST` và Header Bus `J4`
+### 3.3. Lab 2 — Cắm Tuần tự 4 Module Nguồn & Đấu dây Test bàn (`TP4056`, `CKCS BS01`, `Mini360`, `MAX17048`)
 
-![Hình 6: Lắp ESP32, công tắc trượt, giắc JST và Bus J4 trên Bo EPS_v1.2](https://raw.githubusercontent.com/PTITCube/PTITCube-Figs/main/png/fig_06_eps_mcu_switches_connectors.png)
-*Hình 6: Hướng dẫn lắp đặt `U1 (ESP32)`, `U4/U8 (SS-12D00G3)`, `BAT1/RDS1 (JST-GH 2P)` và thanh chân Bus xếp chồng `J4 (2×16)`.*
-
-1. **Công tắc trượt `U4 (POWER)` và `U8 (SOURCE)`:** Xác nhận trạng thái gạt:
-   - `U4 (POWER)`: Gạt **TRÁI = OFF** (ngắt nguồn), Gạt **PHẢI = ON** (cấp nguồn vào `RDS1 → Boost 5V`).
-   - `U8 (SOURCE)`: Gạt **TRÁI = WIRE** (sạc từ cổng USB Type-C `J1`), Gạt **PHẢI = SOLAR** (sạc từ tấm pin mặt trời `SOLAR1`).
-2. **Giắc `BAT1` và `RDS1` (`JST-GH 2P 1.25 mm`):** Kiểm tra giắc `BAT1` ở mép dưới phải và `RDS1` ở mép trên phải, miệng cắm hướng ra biên ngoài PCB.
-3. **Vi điều khiển `U1 (ESP32-DevKit-M1)`:** Cắm `ESP32` vào 2 hàng đế cái `1×15` trên PCB. **Chú ý chiều cắm:** cổng Micro-USB và 2 chân `3V3 / VIN` nằm ở phía **TRÊN**, 2 chân `D23 / EN` nằm ở phía **DƯỚI**.
-4. **Thanh chân Bus `J4 (2×16 Stacking Header)`:** Kiểm tra header chân dài `2×16` ở cạnh phải PCB (`X = 139.5 mm`) thẳng đứng vuông góc với mặt bo, không bị cong chân trước khi xếp tầng.
-
----
-
-### 3.5. Kiểm tra Điện áp Bo `EPS_v1.2` Trước khi Ghép tầng
-
-![Hình 7: Sơ đồ khối nguồn và quy trình kiểm tra điện áp Bo EPS_v1.2](https://raw.githubusercontent.com/PTITCube/PTITCube-Figs/main/png/fig_07_eps_power_check_diagram.png)
-*Hình 7: Sơ đồ khối đường nguồn điện (theo `EPS_v1.2.kicad_sch`), điểm đo trên Bus `J4` và bảng kiểm tra 6 bước.*
-
-Thực hiện lần lượt **6 bước kiểm tra** trên Hình 7 (chưa gắn bo `sensor1` và `extra_board_v1.1`):
-- **Bước 1 (Đo nguội):** Chưa cắm pin/USB, đo thông mạch giữa `VIN ↔ GND`, `3V3 ↔ GND`, `3V3_source ↔ GND` phải cho điện trở `> 10 kΩ` (không ngắn mạch).
-- **Bước 2 (Kiểm tra sạc USB):** Gạt `U4 = OFF`, `U8 = WIRE`, cắm cáp USB Type-C vào `J1` → đo `5V+ ↔ GND` trên `TP4056` đạt `4.8V ~ 5.2V`, đèn báo trạng thái trên TP4056 sáng.
-- **Bước 3 (Kiểm tra pin):** Kiểm tra đúng cực dây đỏ (`VBAT+` — Pin 2) / đen (`VBAT-` — Pin 1) trước khi cắm vào `BAT1` → đo `B+ ↔ B-` đạt `3.5V ~ 4.2V`.
-- **Bước 4 (Kiểm tra nguồn 5V Boost):** Cắm jumper nối tắt tạm 2 chân `RDS1` (mô phỏng chốt RBF đã rút), gạt `U4 = ON` → đo trên Bus `J4` giữa chân `15 (VIN)` và chân `14 (GND)` đạt `4.4V ~ 4.7V` (do sụt áp qua diode Schottky `D3`).
-- **Bước 5 (Kiểm tra nguồn 3.3V ESP32):** Cắm `ESP32` vào `U1`, đo trên `J4` giữa chân `30 (3V3)` và chân `29 (GND)` đạt `3.25V ~ 3.35V`.
-- **Bước 6 (Kiểm tra nguồn 3.3V phụ):** Kích hoạt mạch `PC817/AO3401`, đo trên `J4` giữa chân `32 (3V3_source)` và chân `31 (GND)` đạt **`3.25V ~ 3.35V`**.
+1. **Cắm Module Sạc `D4 (TP4056)` vào `E2`:** Đảm bảo `U4 = OFF`, căn đủ 6 chân (`2+2+2`) vào cụm Jump cái đen `E2` rồi ấn thẳng đứng.
+   ![Lắp tuần tự TP4056 vào E2](https://raw.githubusercontent.com/PTITCube/PTITCube-Figs/main/png/step_02a_tp4056.png)
+2. **Cắm Module Tăng áp `U3 (CKCS BS01 — mạch màu đen)` vào `E3`:** Căn đúng chiều `VIN+/VIN-` và `5V OUT+/OUT-` theo ký hiệu silkscreen `Boost Converter`, ấn khít vào cụm Jump cái đen `E3`.
+   ![Lắp tuần tự Boost CKCS BS01 màu đen vào E3](https://raw.githubusercontent.com/PTITCube/PTITCube-Figs/main/png/step_02b_boost_bs01.png)
+3. **Hiệu chỉnh trước & cắm Module Hạ áp `U2 (Mini360)` vào `E4` (BẮT BUỘC CHỈNH ÁP TRƯỚC KHI CẮM):**
+   - Cấp nguồn thử `5.0V` vào `IN+/IN-` của `Mini360` rời, đo `OUT+/OUT-` bằng DMM và xoay nhẹ chiết áp tới đúng **`3.30V ± 0.05V`**.
+   - Ngắt nguồn thử, cắm `U2` vào cụm Jump cái đen `E4` đúng **chiều mũi tên `VIN → VOUT`**.
+   ![Hiệu chỉnh 3.30V và lắp Mini360 vào E4](https://raw.githubusercontent.com/PTITCube/PTITCube-Figs/main/png/step_02c_mini360.png)
+4. **Cắm Module Giám sát Pin `U7 (MAX17048)` vào `E5`:** Căn đồng thời hàng 6 chân I2C (`VCC, GND, SCL, SDA, INT, QSTART`) và 2 chân `BAT+/BAT-` vào cụm Jump cái đen `E5`, ấn phẳng sát đế.
+   ![Lắp tuần tự MAX17048 vào E5](https://raw.githubusercontent.com/PTITCube/PTITCube-Figs/main/png/step_02d_max17048.png)
+5. **Cắm tuần tự dây Pin `BAT` & Công tắc `RDS` test bàn:** Xác nhận `U4 = OFF`, đối chiếu cực dây Đỏ (`Pin 2: +`) / Đen (`Pin 1: -`) cắm vào giắc `BAT` (mép dưới-phải) và cắm công tắc `SS-5GL` vào giắc `RDS` (mép trên-phải).
+   ![Cắm dây BAT và RDS test bàn](https://raw.githubusercontent.com/PTITCube/PTITCube-Figs/main/png/step_02e_eps_wiring_bat_rds.png)
+6. **Tổng kiểm tra trạng thái 5 Module, Công tắc `U4/U8` & Bus `J4`:** Xác nhận đủ 5 module và 2 giắc `BAT`, `RDS` đã cắm khít trước khi đo DMM 6 bước.
+   ![Trạng thái hoàn chỉnh bo EPS_v1.2 sau Lab 2](https://raw.githubusercontent.com/PTITCube/PTITCube-Figs/main/png/step_02_eps_connectors_switches.png)
 
 ---
 
-## 4. Lắp ráp Bo mạch Cảm biến & Truyền thông — `sensor1`
+### 3.4. Lab 2 (Kiểm tra) — Đo kiểm Điện áp 6 Bước trên Jump cái Bus `J4`
 
-![Hình 8: Tổng quan Bo mạch sensor1](https://raw.githubusercontent.com/PTITCube/PTITCube-Figs/main/png/fig_08_sensor_pcb_overview.png)
-*Hình 8: Bố trí mặt trên (`F.Cu`), mặt dưới (`B.Cu`) và mô hình 3D lắp hoàn chỉnh của bo `sensor1` (`80 × 80 mm`).*
+![Hình 7: Sơ đồ khối nguồn và quy trình đo kiểm điện áp trên Jump cái Bus J4](https://raw.githubusercontent.com/PTITCube/PTITCube-Figs/main/png/fig_07_eps_power_check_diagram.png)
+*Hình 7: Sơ đồ khối phân phối nguồn `EPS_v1.2`, vị trí cắm que đo trên Jump cái `J4` và bảng kiểm tra 6 bước.*
 
-### 4.1. Danh mục Linh kiện Bo `sensor1` (BOM từ `sensor1.kicad_sch`)
-
-| STT | Ký hiệu | Giá trị / Mã linh kiện | Footprint / Quy cách | Mặt lắp | SL | Nguồn & Giao tiếp |
-|---:|---|---|---|---|---:|---|
-| 1 | `J2` | `BM04B-GHS-TBT-GPS` | `JST_4Pin_1.25mm` (SMD) | F.Cu | 1 | `VIN (5V)`, UART ghép kênh CH1 |
-| 2 | `J3` | `BM04B-GHS-TBT-CAM` | `JST_4Pin_1.25mm` (SMD) | F.Cu | 1 | `3V3_source`, UART ghép kênh CH2 |
-| 3 | `U8` | `74HC4066N` | `DIP-14` (THT + nên dùng đế cắm) | F.Cu | 1 | `VIN (5V)`, Quad Analog Switch |
-| 4 | `U1` | `GY-BMP280` | Module `1×6` chân (`2.54 mm`) | F.Cu | 1 | `3V3_source`, I2C (`0x76`) |
-| 5 | `U2` | `MPU6500` (tương thích `MPU9250`) | Module `1×10` chân (`2.54 mm`) | F.Cu | 1 | `3V3_source`, I2C (`0x68`) |
-| 6 | `U3` | `GY-271` (`HMC5883L` / `QMC5883L`) | Module `1×5` chân (`2.54 mm`) | F.Cu | 1 | `3V3_source`, I2C (`0x1E` / `0x0D`) |
-| 7 | `U6` | `AS32 / E32-TTL-100` | Module LoRa `1×7` + 3 chân giữ SMA | F.Cu | 1 | `VIN (5V)`, UART (`D25/D26`) + `MD0/MD1/AUX` |
-| 8 | `J1` | `JUMP2X16` | Stacking Header `2×16` chân dài | F.Cu | 1 | Bus hệ thống nối xuống EPS & lên Extra |
+Thực hiện lần lượt **6 bước kiểm tra** trước khi xếp chồng bo `sensor1`:
+1. **Đo nguội (chưa cấp nguồn):** Đo điện trở giữa `VIN ↔ GND`, `3V3 ↔ GND`, `3V3_source ↔ GND` trên Jump cái `J4` phải `> 10 kΩ` (xác nhận không cắm ngược module gây ngắn mạch).
+2. **Kiểm tra sạc USB:** Gạt `U4 = OFF`, `U8 = WIRE`, cắm cáp USB-C vào `J1` → đo `5V+ ↔ GND` trên `D4` đạt `4.8V ~ 5.2V`, đèn báo trên `TP4056` sáng.
+3. **Kiểm tra Pin:** Xác nhận đúng cực dây Đỏ (`Pin 2: VBAT+`) / Đen (`Pin 1: VBAT-`) trước khi cắm vào `BAT` → đo `B+ ↔ B-` đạt `3.5V ~ 4.2V`.
+4. **Kiểm tra nguồn 5V Boost:** Cắm dây nối tắt tạm vào giắc `RDS` (mô phỏng chốt RBF đã rút), gạt `U4 = ON` → đo `J4` chân `15 (VIN) ↔ 14 (GND)` đạt `4.4V ~ 4.7V`.
+5. **Kiểm tra nguồn `3V3` ESP32:** Đo `J4` chân `30 (3V3) ↔ 29 (GND)` đạt `3.25V ~ 3.35V`.
+6. **Kiểm tra nguồn `3V3_source` (Mini360):** Kích hoạt nhánh nguồn phụ, đo `J4` chân `32 (3V3_source) ↔ 31 (GND)` đạt **`3.25V ~ 3.35V`**. Nếu `> 3.6V`, ngắt `U4 = OFF` ngay, rút `U2` khỏi Jump cái và chỉnh lại biến trở!
 
 ---
 
-### 4.2. Bước 3.1 — Lắp đặt Cụm Cảm biến I2C (`GY-BMP280`, `MPU6500`, `GY-271`)
+## 4. Lab 3 & Lab 4 — Lắp cắm Bo Cảm biến & Truyền thông (`sensor1`)
 
-![Hình 9: Lắp ráp cụm cảm biến I2C trên Bo sensor1](https://raw.githubusercontent.com/PTITCube/PTITCube-Figs/main/png/fig_09_sensor_i2c_modules.png)
-*Hình 9: Định vị 3 cảm biến I2C trên bo `sensor1`, mô hình 3D từng module từ `sensor.step` và bảng địa chỉ/chân kết nối.*
+### 4.1. Danh mục Linh kiện Thao tác Lắp cắm trên Bo `sensor1`
 
-1. Kiểm tra 2 giắc `J2`, `J3` ở mép dưới bo mạch (xem chi tiết Mục 4.3).
-2. **`U1 (GY-BMP280)` (6 chân):** Thứ tự chân từ phải sang trái là `VCC – GND – SCL – SDA – CSB – SDO` khớp ký hiệu silkscreen trên bo (địa chỉ **I2C `0x76`**).
-3. **`U2 (MPU6500 / MPU9250)` (10 chân):** Đặt dọc theo chiều từ trên xuống dưới `VCC – GND – SCL – SDA – EDA – ECL – AD0 – INT – NCS – FSYNC` (địa chỉ **I2C `0x68`**). Giữ mặt module **phẳng song song** với mặt PCB để trục đo gia tốc và con quay không bị nghiêng góc.
-4. **`U3 (GY-271)` (5 chân):** Đặt ngang phía trên `U1`, khớp thứ tự `VCC – GND – SCL – SDA – DRDY` từ phải sang trái. Không đặt ốc thép nhiễm từ ngay sát `GY-271` để tránh làm lệch dữ liệu la bàn (nên ưu tiên trụ đồng M3 không nhiễm từ).
-
----
-
-### 4.3. Bước 3.2 — Lắp đặt Module LoRa `U6`, IC Ghép kênh `U8 (74HC4066N)` và Giắc `GPS / CAM`
-
-![Hình 10: Lắp LoRa AS32/E32, IC 74HC4066N và giắc GPS/CAM trên Bo sensor1](https://raw.githubusercontent.com/PTITCube/PTITCube-Figs/main/png/fig_10_sensor_lora_mux_connectors.png)
-*Hình 10: Hướng dẫn lắp đặt module LoRa `U6`, đánh dấu chân 1 IC `74HC4066N (U8)` và bảng phân chân chi tiết giắc `J2 (GPS)` & `J3 (CAM)`.*
-
-1. **Giắc `J2 (GPS)` và `J3 (CAM)` (`BM04B-GHS-TBT` — JST-GH 4 chân 1.25 mm):**
-   - **CẢNH BÁO CỰC TÍNH KHÁC NHAU GIỮA `J2` VÀ `J3`:**
-     - **`J2 (GPS)`:** Pin 1 = `RX (D17)`, Pin 2 = `TX (→ 4066 1Z)`, Pin 3 = `GND`, **Pin 4 = `VCC (VIN 5V)`**.
-     - **`J3 (CAM)`:** **Pin 1 = `VCC (3V3_source)`**, Pin 2 = `GND`, Pin 3 = `RX (D17)`, Pin 4 = `TX (→ 4066 2Z)`.
-     - Dán nhãn phân biệt rõ ràng trên dây cáp GPS và dây cáp Camera — **tuyệt đối không cắm nhầm hai cổng này!**
-2. **IC Chuyển mạch tương tự `U8 (74HC4066N — DIP-14)`:**
-   - Gắn IC `74HC4066N` vào đế cắm `DIP-14 Socket` (nếu chưa gắn sẵn).
-   - **Định hướng chân 1:** Vết khuyết bán nguyệt / chấm tròn chân 1 trên thân IC phải **hướng lên phía TRÊN** (khớp dấu khuyết silkscreen trên PCB, chân 1 = `1Y` ở góc trên-trái, chân 14 = `VCC` ở góc trên-phải).
-   - **Cơ chế điều khiển phần mềm:** Chân `TX2 (D17)` nối chung tới `RX` của GPS và Camera; để đọc dữ liệu về `RX2 (D16)` của ESP32:
-     - Đọc **GPS**: đặt `D12 = HIGH`, `D14 = LOW`.
-     - Chụp ảnh **Camera**: đặt `D12 = LOW`, `D14 = HIGH`.
-3. **Module Truyền thông LoRa `U6 (AS32 / E32-TTL-100)`:**
-   - Kiểm tra module LoRa gắn chắc chắn trên bo mạch.
-   - Vặn chặt anten SMA vào đầu nối của module LoRa (chú ý góc gập anten không va chạm vào thành khung vệ tinh khi đóng nắp).
-4. **Thanh chân Bus `J1 (2×16 Stacking Header)`:** Kiểm tra thẳng hàng ở cạnh phải PCB, trùng hoàn toàn tọa độ với `J4` của bo EPS.
+| STT | Ký hiệu | Tên Module / Linh kiện cắm lắp | Vị trí Jump cái / Cổng | SL | Bài Lab |
+|---:|---|---|---|---:|---|
+| 1 | `U1` | Cảm biến áp suất & nhiệt độ `GY-BMP280` | `S1` — Jump cái `1×6` | 1 | Lab 3 |
+| 2 | `U2` | Cảm biến quán tính 6 trục `MPU6500` / `MPU9250` | `S2` — Jump cái `1×10` | 1 | Lab 3 |
+| 3 | `U3` | La bàn từ trường 3 trục `GY-271` | `S3` — Jump cái `1×5` | 1 | Lab 3 |
+| 4 | `U8` | IC chuyển mạch tương tự `74HC4066N` (`DIP-14`) | `S5` — Đế IC `DIP-14` | 1 | Lab 4 |
+| 5 | `U6` | Module LoRa `AS32 / E32-TTL-100` + Anten SMA | `S4` — Jump cái `1×7` + `1×3` | 1 | Lab 4 |
+| 6 | `GPS / CAM` | Cáp module GPS & Cáp module Camera (`JST-GH 4P`) | Cổng `J2 (GPS)` & `J3 (CAM)` hàn sẵn | 2 | Lab 4 |
 
 ---
 
-## 5. Lắp ráp Bo mạch Mở rộng Người dùng — `extra_board_v1.1` & Bus hệ thống 2×16
+### 4.2. Lab 3 — Cắm Tuần tự Cụm Cảm biến I2C lên Jump cái (`GY-BMP280`, `MPU6500`, `GY-271`)
 
-### 5.1. Hướng dẫn Lắp ráp `extra_board_v1.1`
+1. **Cắm `U1 (GY-BMP280)` vào Jump cái `S1 (1×6)`:** Đối chiếu chiều chân từ phải sang trái là `VCC – GND – SCL – SDA – CSB – SDO` khớp silkscreen. Địa chỉ I2C cố định sẵn trên mạch là **`0x76`**.
+   ![Lắp tuần tự GY-BMP280 vào S1](https://raw.githubusercontent.com/PTITCube/PTITCube-Figs/main/png/step_03b_bmp280.png)
+2. **Cắm `U2 (MPU6500 / MPU9250)` vào Jump cái `S2 (1×10)`:** Căn thẳng 10 chân từ trên xuống dưới (`VCC` trên cùng → `FSYNC` dưới cùng), ấn phẳng song song mặt PCB. Địa chỉ I2C cố định sẵn là **`0x68`**.
+   ![Lắp tuần tự MPU6500 vào S2](https://raw.githubusercontent.com/PTITCube/PTITCube-Figs/main/png/step_03c_mpu6500.png)
+3. **Cắm `U3 (GY-271)` vào Jump cái `S3 (1×5)`:** Căn khớp thứ tự `VCC – GND – SCL – SDA – DRDY` từ phải sang trái. Không dùng ốc thép nhiễm từ ngay sát `GY-271` (ưu tiên trụ đồng Spacer M3).
+   ![Lắp tuần tự GY-271 vào S3](https://raw.githubusercontent.com/PTITCube/PTITCube-Figs/main/png/step_03d_gy271.png)
 
-Bo mạch `extra_board_v1.1` đóng vai trò là **tầng mở rộng nhiệm vụ (User Payload / Breadboard)** đặt ở tầng trên cùng, cho phép gắn nhanh cảm biến hoặc mạch thử nghiệm mới mà không cần sửa 2 bo dưới.
+---
 
-![Hình 11: Lắp ráp Bo mạch Mở rộng extra_board_v1.1](https://raw.githubusercontent.com/PTITCube/PTITCube-Figs/main/png/fig_11_extra_board_assembly.png)
-*Hình 11: Bố trí các khu vực header trên `extra_board_v1.1`, mô hình 3D hoàn chỉnh (`extra.step`) và sơ đồ đấu nối sẵn trên mạch.*
+### 4.3. Lab 4 — Cắm IC `74HC4066N`, Module LoRa `U6` & Cáp `GPS / CAM`
 
-#### Danh mục linh kiện Bo `extra_board_v1.1`
+1. **Cắm IC `U8 (74HC4066N)` vào Đế IC `DIP-14 (S5)`:** Kiểm tra 14 chân thẳng đều, căn **vết khuyết chân 1 trên vỏ IC hướng LÊN TRÊN** khớp đúng vết khuyết trên đế `DIP-14` rồi ấn đều hai đầu. Đọc **GPS** đặt `D12 = HIGH, D14 = LOW`; chụp **Camera** đặt `D12 = LOW, D14 = HIGH`.
+   ![Lắp tuần tự IC 74HC4066N vào đế DIP-14 S5](https://raw.githubusercontent.com/PTITCube/PTITCube-Figs/main/png/step_03e_74hc4066.png)
+2. **Cắm dây cáp `J2 (GPS)` và `J3 (CAM)` (CHÚ Ý CỰC TÍNH KHÁC NHAU!):**
+   - **`J2 (GPS)`:** Pin 1 = `RX (D17)`, Pin 2 = `TX (→ 4066 1Z)`, Pin 3 = `GND`, **Pin 4 = `VCC (VIN 5V)`**.
+   - **`J3 (CAM)`:** **Pin 1 = `VCC (3V3_source)`**, Pin 2 = `GND`, Pin 3 = `RX (D17)`, Pin 4 = `TX (→ 4066 2Z)`.
+   - **Tuyệt đối không cắm nhầm dây cáp giữa cổng `J2` và `J3`** vì khác nhau cả vị trí chân lẫn mức điện áp (`5V` vs `3.3V`)!
+   ![Cắm tuần tự cáp 4P GPS (J2) và Camera (J3)](https://raw.githubusercontent.com/PTITCube/PTITCube-Figs/main/png/step_03f_gps_cam_wires.png)
+3. **Cắm Module LoRa `U6 (AS32 / E32-TTL-100)` vào Jump cái `S4 (1×7 + 1×3)` & Vặn Anten SMA:**
+   - Căn đồng thời hàng 7 chân tín hiệu (`MD0..GND`) và 3 chân giữ cơ khí gần đầu SMA vào đế đen `S4`, ấn thẳng đứng.
+   - Khi tích hợp khung 1.2U, **anten LoRa 170 mm (`TX433-JKS-20`) cắm thẳng từ ngoài qua lỗ `Ø15 mm` ở Mặt Sau (`-Y`) vào đầu SMA** (không dùng dây IPEX và không có đai ốc bắt khung). Luôn siết chặt đầu nối SMA trước khi phát RF.
+   ![Lắp tuần tự module LoRa vào S4](https://raw.githubusercontent.com/PTITCube/PTITCube-Figs/main/png/step_04a_lora_exploded.png)
+   ![Hoàn thiện bo sensor1 với module LoRa, anten SMA 170mm và cáp GPS/CAM](https://raw.githubusercontent.com/PTITCube/PTITCube-Figs/main/png/step_04b_sensor_complete.png)
 
-| STT | Ký hiệu | Quy cách Header (`2.54 mm`) | SL | Vai trò trên Bo Mở rộng |
+---
+
+## 5. Lab 5 — Sử dụng Bo Mở rộng (`extra_board_v1.1`) & Bus hệ thống `2×16`
+
+### 5.1. Hướng dẫn Sử dụng `extra_board_v1.1` (Hàn sẵn toàn bộ Jump cái Breadboard)
+
+Bo mạch `extra_board_v1.1` nằm ở tầng trên cùng, đã hàn sẵn đầy đủ **Jump cái chân dài `J1`**, **Jump cái Breakout `J2`**, **Jump cái mass `D1`**, **lưới Jump cái Breadboard `J3–J6`** (`a–d` và `e–h`) và **2 thanh nguồn `+/-` (`J7, J8`)** giúp sinh viên cắm thử nghiệm tải nhiệm vụ mới hoàn toàn không cần hàn.
+
+![Hình 11: Sử dụng Bo mạch Mở rộng extra_board_v1.1](https://raw.githubusercontent.com/PTITCube/PTITCube-Figs/main/png/fig_11_extra_board_assembly.png)
+*Hình 11: Bản đồ các dãy Jump cái hàn sẵn trên `extra_board_v1.1`, mô hình 3D hoàn chỉnh và hướng dẫn cắm dây jump.*
+
+| STT | Ký hiệu | Loại Jump cái hàn sẵn (`2.54 mm`) | SL | Vai trò trên Bo Mở rộng |
 |---:|---|---|---:|---|
-| 1 | `J1` | `2×16` Stacking Header (chân dài) | 1 | Nhận Bus 32 chân từ tầng `sensor1` / `EPS` |
-| 2 | `J2` | `2×16` Female Header (chuẩn thường) | 1 | Cổng Breakout xuất sẵn nguồn `5V` (×3), `3.3V` (×3), `SDA/SCL`, `TX0/RX0`, `D4, D5, D13, D18, D19, D23` |
-| 3 | `D1` | `1×16` Female Header | 1 | Thanh nối mass chung (16 lỗ `GND` nối thông dọc) |
-| 4 | `J3, J4, J5, J6` | `2×16` Female Header | 4 | Lưới Breadboard 16 hàng (`a–b–c–d` nối thông theo hàng ngang; `e–f–g–h` nối thông theo hàng ngang) |
-| 5 | `J7, J8` | `2×16` Female Header | 2 | 2 thanh phân phối nguồn trên/dưới (`+` nối thông dọc 16 lỗ, `-` nối thông dọc 16 lỗ, độc lập để người dùng tự đấu dây nguồn từ `J2`/`D1`) |
+| 1 | `J1` | Jump cái chân dài `2×16` | 1 | Nhận Bus 32 chân từ tầng `sensor1` / `EPS` |
+| 2 | `J2` | Jump cái `2×16` Breakout | 1 | Xuất sẵn: `3×5V`, `3×3.3V`, `SDA/SCL`, `TX0/RX0`, `D4, D5, D13, D18, D19, D23` |
+| 3 | `D1` | Jump cái `1×16` GND | 1 | Thanh mass chung (16 lỗ `GND` nối thông dọc) |
+| 4 | `J3, J4, J5, J6` | 4× Jump cái `2×16` | 4 | Lưới Breadboard 16 hàng: hàng ngang (`a–b–c–d`) nối thông, (`e–f–g–h`) nối thông |
+| 5 | `J7, J8` | 2× Jump cái `2×16` | 2 | 2 thanh nguồn trên/dưới (`+` và `-` độc lập — dùng dây jump nối từ `J2`/`D1` sang tùy áp tải) |
 
 ---
 
 ### 5.2. Sơ đồ Xếp chồng 3 Bo & Bảng Giao diện Điện Bus 32 chân (`2×16`)
 
 ![Hình 12: Sơ đồ xếp chồng 3 bo mạch và Bảng giao diện điện Bus 32 chân](https://raw.githubusercontent.com/PTITCube/PTITCube-Figs/main/png/fig_12_bus_interface_stacking.png)
-*Hình 12: Thứ tự xếp chồng 3 tầng bo (`all.step`) và bảng phân chân đầy đủ 32 tín hiệu trên thanh Bus `2×16`.*
+*Hình 12: Thứ tự xếp chồng 3 tầng bo (`EPS_v1.2` → `sensor1` → `extra_board_v1.1`) và bảng phân chân đầy đủ 32 tín hiệu Bus `2×16`.*
 
-| Chân | Tên tín hiệu | Mức điện áp / Giao thức | Thiết bị sử dụng trên `EPS_v1.2` | Thiết bị sử dụng trên `sensor1` | Đưa ra `J2` (`extra_v1.1`) |
+| Chân | Tên tín hiệu | Mức áp / Giao thức | Thiết bị trên `EPS_v1.2` | Thiết bị trên `sensor1` | Đưa ra `J2` (`extra_v1.1`) |
 |---:|---|---|---|---|---|
 | 1 | `EN` | Reset (3.3V) | `ESP32` Pin 1 | — | — |
-| 2 | `VP` | ADC1_0 (GPIO36) | `ESP32` Pin 2 | — | — |
-| 3 | `VN` | ADC1_3 (GPIO39) | `ESP32` Pin 3 | — | — |
-| 4 | `D34` | ADC1_6 (GPIO34) | `ESP32` Pin 4 | — | — |
-| 5 | `D35` | ADC1_7 (GPIO35) | `ESP32` Pin 5 | — | — |
-| 6 | `D32` | GPIO | `ESP32` Pin 6 | LoRa `U6` (`MD0`) | — |
-| 7 | `D33` | GPIO | `ESP32` Pin 7 | LoRa `U6` (`MD1`) | — |
-| 8 | `D25` | UART | `ESP32` Pin 8 | LoRa `U6` (`RXD`) | — |
-| 9 | `D26` | UART | `ESP32` Pin 9 | LoRa `U6` (`TXD`) | — |
-| 10 | `D27` | GPIO | `ESP32` Pin 10 | LoRa `U6` (`AUX`) | — |
-| 11 | `D14` | GPIO | `ESP32` Pin 11 | `74HC4066N` (`2E` — chọn CAM) | — |
-| 12 | `D12` | GPIO | `ESP32` Pin 12 | `74HC4066N` (`1E` — chọn GPS) | — |
+| 2–5 | `VP, VN, D34, D35` | ADC1 (Input) | `ESP32` Pin 2–5 | — | — |
+| 6–10 | `D32, D33, D25, D26, D27` | GPIO / UART | `ESP32` Pin 6–10 | LoRa `U6` (`MD0, MD1, RXD, TXD, AUX`) | — |
+| 11–12 | `D14, D12` | GPIO (Select) | `ESP32` Pin 11–12 | `74HC4066N`: `D14=2E (CAM)`, `D12=1E (GPS)` | — |
 | 13 | `D13` | `SPI_CS` | MicroSD `P1` (`DAT3`) | — | Có (`J2` Pin 13, 29) |
 | 14 | `GND` | `0V` | Mass chung | Mass chung | `D1` (16 chân) |
-| 15 | `VIN` | `~4.6–5.0V` | Đầu ra sau `D3 (SS14)` | LoRa `U6`, `74HC4066`, `J2 (GPS)` | Có (`5V`: Pin 1–3, 17–19) |
+| 15 | `VIN` | `~4.6–5.0V` | Đầu ra Boost `U3` | LoRa `U6`, `74HC4066`, `J2 (GPS)` | Có (`5V`: Pin 1–3, 17–19) |
 | 16 | `D23` | `SPI_MOSI` | MicroSD `P1` (`CMD`) | — | Có (`J2` Pin 16, 32) |
 | 17 | `D22` | `I2C_SCL` | `MAX17048 (U7)` | `BMP280`, `MPU6500`, `GY-271` | Có (`SCL`: Pin 8, 24) |
-| 18 | `TX0` | `UART0_TX` | `ESP32` Debug/Flash | — | Có (`TX`: Pin 9, 25) |
-| 19 | `RX0` | `UART0_RX` | `ESP32` Debug/Flash | — | Có (`RX`: Pin 10, 26) |
+| 18–19 | `TX0, RX0` | `UART0` | `ESP32` Debug/Flash | — | Có (`TX/RX`: Pin 9–10, 25–26) |
 | 20 | `D21` | `I2C_SDA` | `MAX17048 (U7)` | `BMP280`, `MPU6500`, `GY-271` | Có (`SDA`: Pin 7, 23) |
-| 21 | `D19` | `SPI_MISO` | MicroSD `P1` (`DAT0`) | — | Có (`J2` Pin 15, 31) |
-| 22 | `D18` | `SPI_CLK` | MicroSD `P1` (`CLK`) | — | Có (`J2` Pin 14, 30) |
-| 23 | `D5` | GPIO / SPI CS | `ESP32` Pin 23 | — | Có (`J2` Pin 12, 28) |
-| 24 | `D17` | `UART2_TX` | `ESP32` Pin 24 | `J2 (GPS RX)` & `J3 (CAM RX)` | — |
-| 25 | `D16` | `UART2_RX` | `ESP32` Pin 25 | `74HC4066N` (`1Y` & `2Y`) | — |
-| 26 | `D4` | GPIO | `ESP32` Pin 26 | — | Có (`J2` Pin 11, 27) |
-| 27 | `D2` | GPIO | `ESP32` Pin 27 | — | — |
-| 28 | `D15` | GPIO | `ESP32` Pin 28 | — | — |
-| 29 | `GND` | `0V` | Mass chung | Mass chung | `D1` |
+| 21–22 | `D19, D18` | `SPI_MISO / CLK` | MicroSD `P1` | — | Có (`J2` Pin 14–15, 30–31) |
+| 23 | `D5` | GPIO / CS | `ESP32` Pin 23 | — | Có (`J2` Pin 12, 28) |
+| 24–25 | `D17, D16` | `UART2_TX / RX` | `ESP32` Pin 24–25 | `D17` → RX GPS/CAM; `D16` ← `74HC4066` | — |
+| 26–28 | `D4, D2, D15` | GPIO | `ESP32` Pin 26–28 | — | `D4` ra `J2` (Pin 11, 27) |
+| 29, 31 | `GND` | `0V` | Mass chung | Mass chung | `D1` |
 | 30 | `3V3` | `3.3V` (ESP32) | MicroSD `P1`, `MAX17048` | — | Có (`3V`: Pin 4–6, 20–22) |
-| 31 | `GND` | `0V` | Mass chung | Mass chung | `D1` |
 | 32 | `3V3_source` | `3.3V` (Mini360) | Đầu ra Buck `U2` | `BMP280`, `MPU6500`, `GY-271`, `J3 (CAM)` | — |
 
 ---
 
-## 6. Xếp chồng Cụm Bo mạch & Lắp ráp Kết cấu Cơ khí CubeSat 1.2U
+## 6. Lab 6 — Xếp chồng Cụm Bo mạch & Lắp ráp Kết cấu Cơ khí CubeSat 1.2U
 
-### 6.1. Danh mục Chi tiết Cơ khí (`assembly-Assembly_1,2U_with_solar_110x80.step` & `solar_cell_110x80.step`)
+### 6.1. Danh mục Chi tiết Cơ khí (`cad/01_structure/`)
 
-| STT | Tên chi tiết trong file STEP | Kích thước bao (`X × Y × Z`, mm) | Vị trí lắp đặt | SL |
+| STT | Tên chi tiết trong thư mục CAD | Kích thước bao (`X × Y × Z`, mm) | Vị trí lắp đặt | SL |
 |---:|---|---|---|---:|
-| 1 | `bottom` | `124.0 × 124.0 × 13.3` | Mặt đáy `-Z` (4 gối trụ bo mạch & ngàm giữ ray) | 1 |
-| 2 | `battery` | `80.5 × 79.5 × 11.0` | Khay chứa Pin Li-ion lắp dưới mặt đáy `bottom` | 1 |
-| 3 | `front` | `124.0 × 20.3 × 150.0` | Khung đứng mặt trước `-Y` (có cửa sổ thao tác USB/công tắc) | 1 |
-| 4 | `rear_nothing` | `124.0 × 20.3 × 150.0` | Khung đứng mặt sau `+Y` (có cửa sổ Camera) | 1 |
-| 5 | `left` | `2.3 × 110.0 × 124.0` | Vách hông mặt trái `-X` | 1 |
-| 6 | `right_fix002` (`right_fix004`) | `2.0 × 110.0 × 124.0` | Vách hông mặt phải `+X` (đỡ cụm Pin Mặt trời) | 1 |
-| 7 | `hold camera` | `16.0 × 10.0 × 72.5` | Giá kẹp cố định module Camera tại mặt sau `+Y` | 1 |
-| 8 | `solar_cell_110x80` | `2.5 × 80.0 × 110.0` | Tấm pin quang điện Solar Cell (`110×80 mm`, 18 cell nối tiếp) gắn trên vách phải `+X` | 1 |
-| 9 | `top` | `124.0 × 124.0 × 16.2` | Nắp trên `+Z` (có khe cài chốt an toàn RBF) | 1 |
-| 10 | `Body` | `10.3 × 24.2 × 4.0` | Chốt an toàn trước khi bay **RBF (Remove-Before-Flight Pin)** | 1 |
+| 1 | `bottom.step` | `124.0 × 124.0 × 13.3` | Mặt đáy `-Z` (đỡ cột spacer đáy–pin & ray dẫn hướng) | 1 |
+| 2 | `battery.step` | `80.5 × 79.5 × 11.0` | Khay chứa Pin Li-ion đặt **bên trong** ở khoảng giữa `bottom` và bo `EPS` | 1 |
+| 3 | `rear_nothing.step` | `124.0 × 20.3 × 150.0` | **Mặt Trước (`+Y`)**: cửa sổ Camera + Flash LED (`5×5 mm`) + GNSS L76X (`26×26 mm`) & logo | 1 |
+| 4 | `front.step` | `124.0 × 20.3 × 150.0` | **Mặt Sau (`-Y`)**: cửa sổ thao tác USB/công tắc & lỗ `Ø15 mm` cắm thẳng anten LoRa SMA | 1 |
+| 5 | `left.step` | `2.3 × 110.0 × 124.0` | Vách hông khung xương **mặt Trái (`+X`)** | 1 |
+| 6 | `right_panel.step` | `2.0 × 110.0 × 124.0` | Vách hông **mặt Phải (`-X`)** (đỡ tấm Solar Cell `110×80 mm`) | 1 |
+| 7 | `hold_camera.step` | `16.0 × 10.0 × 72.5` | Giá kẹp cố định module Camera **giấu hoàn toàn bên trong** tại Mặt Trước (`+Y`) | 1 |
+| 8 | `solar_cell_110x80.step` | `2.9 × 80.0 × 110.0` | Tấm pin quang điện Solar Cell (`110×80 mm`, 18 cell xanh lam) gắn vách Phải `-X` | 1 |
+| 9 | `top.step` | `124.0 × 124.0 × 16.2` | Nắp trên `+Z` (khe cài chốt an toàn RBF & công tắc hành trình `RDS`) | 1 |
+| 10 | `Body_RBF_pin.step` | `10.3 × 24.2 × 4.0` | Chốt an toàn trước khi bay **RBF (cắm từ ngoài vào trong)** | 1 |
 
 ---
 
-### 6.2. Bước 5.1 — Xếp chồng Cụm 3 Bo mạch & Gắn vào Mặt Đáy (`bottom`)
+### 6.2. Bước 5.1 — Xếp chồng Cụm 3 Bo mạch & Treo Khay Pin Giữa Đáy (`bottom`) – Bo `EPS`
 
-![Hình 13: Xếp chồng 3 bo mạch và lắp vào Mặt Đáy](https://raw.githubusercontent.com/PTITCube/PTITCube-Figs/main/png/fig_13_board_stack_assembly.png)
-*Hình 13: (a) Xếp chồng 3 tầng bo mạch qua Bus `2×16` và 8 trụ đồng Spacer M3; (b) Hạ toàn bộ cụm mạch vào 4 gối đỡ trên mặt đáy `bottom`.*
+![Hình 13: Xếp chồng 3 bo mạch và treo khay pin giữa đáy và EPS](https://raw.githubusercontent.com/PTITCube/PTITCube-Figs/main/png/fig_13_board_stack_assembly.png)
+*Hình 13: (a) Xếp chồng 3 tầng bo mạch qua Jump cái Bus `2×16` và trụ đồng Spacer `19.0 / 17.0 mm`; (b) Treo khay pin `battery` giữa mặt đáy `bottom` (`28.45 mm`) và bo `EPS` (`20.45 mm`).*
 
-1. **Chuẩn bị bo tầng 1 (`EPS_v1.2`):** Gạt `U4 = OFF`, đảm bảo thẻ nhớ MicroSD đã cắm vào khe `P1` ở mặt dưới (vì sau khi lắp xuống đáy sẽ khó tháo lắp thẻ nhớ). Bắt 4 trụ đồng Spacer M3 (`L ≈ 10 mm`) phía dưới mặt bo và 4 trụ M3 đực-cái (`L ≈ 16.5 mm`) hướng lên trên tại 4 lỗ góc (`Ø3.2 mm`).
-2. **Ghép bo tầng 2 (`sensor1`):** Căn thẳng hàng đồng thời **32 chân Bus `J1` vào `J4`** và **4 lỗ góc M3 vào đầu ren 4 trụ Spacer**. Ấn đều tay thẳng đứng xuống để 32 chân cắm khít, sau đó vặn tiếp 4 trụ Spacer M3 (`L ≈ 16.5 mm`) lên phía trên mặt bo `sensor1` để khóa chặt.
-3. **Ghép bo tầng 3 (`extra_board_v1.1`):** Lặp lại thao tác căn Bus `J1` và 4 lỗ góc, ấn khít rồi bắt 4 đai ốc M3 trên mặt bo `extra_board_v1.1`.
-4. **Hạ cụm 3 bo mạch vào Mặt Đáy (`bottom`):**
-   - Đặt cụm mạch lên 4 gối đỡ tròn của `bottom` sao cho **cạnh chứa cổng USB Type-C (`J1`) và 2 công tắc (`U4`, `U8`) hướng về phía Mặt Trước (`-Y`)**.
-   - Siết chặt 4 ốc M3 từ mặt dưới của `bottom` lên 4 trụ đỡ chân đế.
+1. **Chuẩn bị tầng 1 (`EPS_v1.2`) & Khay pin đặt giữa (`battery`):** Gạt `U4 = OFF`, đảm bảo thẻ nhớ MicroSD đã cắm vào khe `P1`. Lắp 4 trụ đồng Spacer M3 dưới (`28.45 mm`) trên mặt đáy `bottom`, đặt khay pin `battery` (chứa pin Li-Po + băng Kapton) lên trên rồi vặn tiếp 4 trụ đồng Spacer M3 (`20.45 mm`) đỡ bo `EPS_v1.2` sao cho khay pin nằm **cách đều `~20.45 mm`** giữa đáy và bo EPS.
+2. **Ghép tầng 2 (`sensor1`):** Lắp 4 trụ Spacer đồng **`19.0 mm`** trên `EPS_v1.2`, căn thẳng hàng đồng thời **32 chân Bus `J1` vào Jump cái `J4`** và 4 lỗ góc M3 rồi ấn đều tay thẳng đứng xuống. Mức nâng này giúp **đầu nối SMA của LoRa `U6` nằm ngang hàng chính xác với lỗ tròn `Ø15 mm` ở Mặt Sau (`-Y`)**.
+3. **Ghép tầng 3 (`extra_board_v1.1`):** Lắp 4 trụ Spacer đồng **`17.0 mm`** trên `sensor1`, căn thẳng Bus `J1`, ấn khít bo `extra_board_v1.1` rồi vặn 4 trụ Spacer đỉnh **`31.57 mm`** lên trên cùng.
+4. **Hướng lắp cụm bo trong khung:** Xoay cụm 3 bo sao cho cổng USB-C (`J1`), 2 công tắc (`U4`, `U8`) và đầu nối SMA anten LoRa hướng ra **Mặt Sau (`-Y`, `front`)**; cắm dây pin từ khay `battery` đúng cực vào cổng **`BAT`** trên `EPS_v1.2`.
 
 ---
 
-### 6.3. Bước 5.2 — Lắp ráp Khung Kết cấu Cơ khí 1.2U
+### 6.3. Bước 5.2 — Lắp ráp Khung Kết cấu Cơ khí 1.2U (Đáy, 4 Vách & Xuyên thẳng Anten SMA)
 
 ![Hình 14: Lắp ráp khung kết cấu cơ khí CubeSat 1.2U](https://raw.githubusercontent.com/PTITCube/PTITCube-Figs/main/png/fig_14_chassis_frame_assembly.png)
-*Hình 14: Quy trình 3 bước lắp khay pin `battery`, khung đứng `front` / `rear_nothing` và hai vách hông `left` / `right`.*
+*Hình 14: Quy trình 3 bước lắp đáy + khay pin đặt giữa, Mặt Trước (`+Y`) & Vách Trái (`+X`), rồi Mặt Sau (`-Y`) & Vách Phải (`-X`, chưa gắn tấm Solar) kèm xuyên thẳng anten SMA.*
 
-1. **Bước 1 — Gắn khay Pin (`battery`) vào Mặt Đáy (`bottom`):** Đặt pin Li-ion 1S vào khay `battery`, luồn dây nguồn qua lỗ trung tâm mặt đáy lên cắm vào giắc `BAT1` trên bo `EPS_v1.2` (giữ `U4 = OFF`), sau đó bắt 4 ốc M3 cố định khay pin sát mặt dưới của `bottom`.
-2. **Bước 2 — Lắp khung trước (`front`) và khung sau (`rear_nothing`):**
-   - Khớp hai cụm khung đứng (cao `150 mm`) vào mộng định vị phía trước (`-Y`) và phía sau (`+Y`) của mặt đáy `bottom`.
-   - Kiểm tra qua cửa sổ mở trên `front` để chắc chắn dễ dàng cắm cáp USB-C và gạt công tắc `U4 / U8`. Bắt tạm ốc M3 ở mức vừa tới (chưa siết cứng).
-3. **Bước 3 — Lắp hai vách hông trái (`left`) và phải (`right_fix002`):**
-   - Cài khớp tấm `left` bên trái (`-X`) và `right_fix002` bên phải (`+X`) vào rãnh liên kết giữa `front` và `rear_nothing`.
-   - Bắt đủ ốc M3 hai bên, sau đó **siết chặt đối xứng chéo đều** toàn bộ ốc khung.
-   - **Cảnh báo:** Không siết quá lực (dễ làm bung đai ốc cấy hoặc nứt khung in 3D); kiểm tra không để dây cáp bị kẹp giữa mép khung.
+1. **Bước 1 — Hoàn thiện Đáy (`bottom`), Khay Pin Giữa (`battery`) & Cụm 3 Bo:** Kiểm tra khay pin treo vững chắc giữa đáy và `EPS_v1.2`, bắt 4 vít 4 cạnh vàng đồng M3 từ dưới đáy `bottom` và kiểm tra giắc **`BAT`**.
+2. **Bước 2 — Lắp Mặt Trước (`rear_nothing`, `+Y`) & Vách Trái (`left`, `+X`):** Khớp mặt trước chứa cửa sổ Camera + Flash `5×5 mm` + GNSS L76X vào đáy `bottom`, đồng thời cài khớp vách trái `left (+X)`.
+3. **Bước 3 — Lắp Mặt Sau (`front`, `-Y`) & Vách Phải (`right_panel`, `-X` chưa gắn Solar):** Khớp mặt sau chứa cửa sổ USB/công tắc & lỗ `Ø15 mm` cùng vách phải `-X` (giữ hở chưa bắt tấm Solar để đóng nắp trên trước); **xuyên thẳng anten LoRa 170 mm qua lỗ `Ø15 mm` Mặt Sau vặn chặt vào đầu SMA** và siết đối xứng các vít 4 cạnh vàng đồng.
 
 ---
 
-### 6.4. Bước 5.3 — Lắp Giá Camera, Tấm Pin Mặt Trời, Nắp Trên (`top`) & Chốt An toàn RBF (`Body`)
+### 6.4. Bước 5.3 — Lắp Cụm CAM/GPS Ẩn Trong, Đóng Nắp Top (`+Z`) & Chốt RBF Trước — Gắn Solar Cell (`-X`) Sau Cùng
 
-![Hình 15: Lắp giá Camera, tấm Solar, nắp trên và chốt an toàn RBF](https://raw.githubusercontent.com/PTITCube/PTITCube-Figs/main/png/fig_15_payload_solar_top_assembly.png)
-*Hình 15: Quy trình 3 bước hoàn thiện ngoại vi (`hold camera`, `solar_panels`, `top`) kèm hình phóng to khe cài chốt an toàn `RBF (Body)`.*
+![Hình 15: Lắp cụm CAM/GPS ẩn trong, đóng nắp Top +Z & chốt RBF trước rồi gắn Solar Cell -X sau cùng](https://raw.githubusercontent.com/PTITCube/PTITCube-Figs/main/png/fig_15_payload_solar_top_assembly.png)
+*Hình 15: Trình tự chuẩn HEPTA-SAT: lắp cụm CAM/Flash/GPS ẩn trong (`+Y`) → đóng nắp trên `top (+Z)` & đẩy chốt `RBF (Body)` từ ngoài vào TRƯỚC → luồn dây `SOLAR` & gắn tấm `Solar Cell 110×80 mm` (`-X`) SAU CÙNG.*
 
-1. **Bước 1 — Lắp giá giữ Camera (`hold camera`):** Cố định thanh `hold camera` vào mặt sau (`rear_nothing`), căn ống kính Camera đồng tâm với cửa sổ quang học và cắm cáp 4 chân vào cổng **`J3 (CAM)`** trên bo `sensor1` (và gắn module GPS + cáp vào cổng **`J2 (GPS)`** nếu sử dụng).
-2. **Bước 2 — Lắp tấm Solar Cell `110 × 80 mm` trên mặt `+X`:**
-   - Chuẩn bị tấm **Solar Cell `110 × 80 mm`** đã nối sẵn 2 dây dẫn Đỏ (`+`) và Đen (`-`) (đặt theo chiều đứng cao `110 mm` dọc trục `Z`, rộng `80 mm` dọc trục `Y`, đảm bảo khoảng hở an toàn `9 mm` với 2 ray đứng hai bên và `7 mm` với nắp trên/đáy).
-   - Luồn dây qua lỗ tròn trên vách phải `right_fix002` vào trong khoang, cắm đúng cực vào giắc **`SOLAR1`** ở mặt dưới bo `EPS_v1.2` (`Pin 1: SOLAR-`, `Pin 2: SOLAR+`).
-   - Cố định tấm Solar Cell `110 × 80 mm` đồng tâm lên mặt ngoài vách phải `+X`.
-3. **Bước 3 — Đóng nắp trên (`top`) & cài chốt an toàn RBF (`Body`):**
-   - Kiểm tra lần cuối bên trong khoang: anten LoRa đã vặn chặt SMA, công tắc tách `RDS` đã nối vào giắc `RDS1`, mọi đầu giắc JST đã khóa ngàm, thẻ MicroSD đã gắn trong khe `P1`.
-   - Hạ nắp trên `top` khớp vào 4 thanh ray đứng, siết đều 4 ốc đỉnh M3.
-   - Cài chốt an toàn màu đỏ **`Body` (RBF Pin)** vào khe rãnh trên nắp trên để giữ mạch nguồn ở trạng thái ngắt an toàn trong quá trình vận chuyển và lưu kho.
+1. **Bước 1 — Lắp Camera + Flash + GNSS L76X tại Mặt Trước (`+Y`):** Cố định ngàm `hold_camera` **giấu kín hoàn toàn bên trong** Mặt Trước `rear_nothing`, căn ống kính Camera OV2640 khớp lỗ giữa, đèn Flash LED khớp ô vuông `5×5 mm` phía trên, và gắn module **GNSS L76X** (anten gốm `24.6×24.6 mm`) khớp cửa sổ `26×26 mm` ngay bên cạnh. Cắm cáp 4 chân vào **`J2 (GPS)`** và **`J3 (CAM)`** trên `sensor1`.
+2. **Bước 2 — Đóng Nắp trên (`top`, `+Z`) & Cài Chốt RBF từ Ngoài vào (TRƯỚC khi gắn Solar):** Cắm dây công tắc `SS-5GL` vào giắc **`RDS`**, kiểm tra lần cuối đầu SMA anten LoRa & thẻ MicroSD; hạ nắp `top (+Z)` lên 4 spacer `31.57 mm`, bắt 8 vít 4 cạnh vàng đồng + 2 vít công tắc RDS, rồi đẩy chốt đỏ **`Body` (RBF Pin) từ ngoài vào trong (`-Y → +Y`)** đè lên công tắc hành trình để khóa nguồn an toàn trước khi đóng kín mặt `-X`.
+3. **Bước 3 — Luồn dây `SOLAR` & Gắn Tấm Solar Cell `110 × 80 mm` lên Vách Phải (`-X`) (SAU CÙNG):** Khi toàn bộ khối thân và nắp trên đã cố định, luồn dây nguồn từ mặt sau tấm Solar Cell qua lỗ tròn trên vách phải `right_panel` vào cắm đúng cực tại giắc **`SOLAR`** mặt dưới bo EPS (`Pin 1: -`, `Pin 2: +`), rồi bắt 4 vít 4 cạnh vàng đồng hoàn tất tấm pin mặt trời lên vách `-X`.
 
 ---
 
 ## 7. Kiểm tra Nghiệm thu Tích hợp (AIT — Assembly, Integration & Test)
 
-Sau khi hoàn thiện toàn bộ phần điện và cơ khí, đối chiếu trực quan sản phẩm thực tế với **4 góc nhìn CAD 3D chuẩn** trên Hình 16 và thực hiện đầy đủ 6 hạng mục kiểm tra nghiệm thu trước khi vận hành.
-
 ![Hình 16: 4 góc nhìn hoàn thiện đa chiều và Bảng kiểm tra AIT](https://raw.githubusercontent.com/PTITCube/PTITCube-Figs/main/png/fig_16_final_integration_views.png)
-*Hình 16: Bốn góc nhìn nghiệm thu hoàn thiện PTIT CubeSat 1.2U (trước-phải, sau-trái, trên-solar, xuyên thấu nội thất) và Danh mục kiểm tra AIT.*
-
-### 7.1. Bảng Kiểm tra Nghiệm thu Trước khi Vận hành (Pre-Flight AIT Checklist)
+*Hình 16: Bốn góc nhìn nghiệm thu hoàn thiện PTIT CubeSat 1.2U và Danh mục kiểm tra AIT 6 hạng mục.*
 
 | STT | Hạng mục kiểm tra | Quy trình thực hiện | Tiêu chuẩn đạt (Pass Criteria) | Kết quả |
 |---:|---|---|---|---|
-| **1** | **Ngoại quan & Cơ khí** | Đo kích thước bao `124 × 124 × 150 mm`, lắc nhẹ kiểm tra độ rơ cơ khí, kiểm tra 4 ray dẫn hướng | Khung vuông góc, không cong vênh, không có tiếng lạch cạch linh kiện lỏng, không kẹt dây | `[ ] Đạt` |
-| **2** | **Liên kết Bus & Spacer** | Quan sát qua cửa sổ trước & mặt trên: kiểm tra 3 tầng bo song song, đủ 8 trụ Spacer M3 | Thanh Bus `2×16` cắm khít 100% ở cả 3 tầng, không cong/lệch chân | `[ ] Đạt` |
-| **3** | **Kiểm tra nguồn & Sạc** | Rút chốt RBF, gạt `U4=ON`, đo `VIN`, `3V3`, `3V3_source`; thử sạc qua USB (`U8=WIRE`) và Solar (`U8=SOLAR`) | `VIN ≈ 4.5–4.7V`, `3V3 = 3.30V ± 5%`, `3V3_source = 3.30V ± 5%`; LED sạc TP4056 hoạt động đúng | `[ ] Đạt` |
-| **4** | **Kiểm tra Bus I2C & SD** | Nạp chương trình quét I2C & test MicroSD lên `ESP32` qua USB | Nhận đủ `MAX17048 (0x36)`, `BMP280 (0x76)`, `MPU6500 (0x68)`, `GY-271`; ghi/đọc file trên MicroSD thành công | `[ ] Đạt` |
-| **5** | **Kiểm tra UART & RF LoRa** | Chuyển kênh `74HC4066` (`D12=1/D14=0` đọc GPS; `D12=0/D14=1` đọc CAM); gửi gói tin telemetry qua LoRa `AS32` | Nhận đúng bản tin NMEA từ GPS, thu được khung ảnh từ CAM, trạm mặt đất thu được gói tin LoRa ổn định | `[ ] Đạt` |
-| **6** | **Kiểm tra cơ chế an toàn RBF** | Giữ `U4=ON`, cài lại chốt đỏ `Body (RBF)` vào khe nắp trên → kiểm tra trạng thái nguồn; sau đó rút chốt ra | Khi cài chốt RBF hệ thống ngắt nguồn hoàn toàn (`0V`); khi rút chốt hệ thống tự khởi động lại bình thường | `[ ] Đạt` |
+| **1** | **Ngoại quan & Cơ khí** | Đo kích thước `124 × 124 × 150 mm`, kiểm tra 36 vít 4 cạnh vàng đồng, ngàm CAM giấu kín, Solar mặt `-X` | Khung vuông góc, không kẹt dây, không lỏng vít | `[ ] Đạt` |
+| **2** | **Jump cái, Spacer & Pin** | Kiểm tra khay pin treo giữa đáy–EPS (`28.45 / 20.45 mm`), 3 tầng bo song song (`19.0 / 17.0 mm`) | 32 chân Bus cắm khít 100%, khay pin cách đều `~20.45 mm` | `[ ] Đạt` |
+| **3** | **Nguồn & Sạc (`EPS`)** | Rút chốt RBF ra ngoài, gạt `U4=ON`, đo `VIN`, `3V3`, `3V3_source`; test `BAT`, sạc USB (`WIRE`) & `SOLAR` | `VIN ≈ 4.5–4.7V`, `3V3 = 3.30V ± 5%`, `3V3_source = 3.30V ± 5%` | `[ ] Đạt` |
+| **4** | **Bus I2C & MicroSD** | Nạp bài test quét I2C & đọc/ghi MicroSD lên `ESP32` | Nhận đủ `MAX17048 (0x36)`, `BMP280 (0x76)`, `MPU6500 (0x68)`, `GY-271`; ghi SD thành công | `[ ] Đạt` |
+| **5** | **UART Mux & LoRa SMA** | Chuyển kênh `74HC4066` (`D12=GPS`, `D14=CAM`); phát gói tin qua anten 170 mm nối thẳng SMA lỗ `-Y` | Nhận GPS, ảnh Camera + Flash tại Mặt Trước, trạm đất thu RF ổn định | `[ ] Đạt` |
+| **6** | **An toàn Chốt RBF** | Giữ `U4=ON`, đẩy chốt đỏ `Body` từ ngoài vào khe nắp trên → đo nguồn qua `RDS`; sau đó rút chốt ra | Cài chốt = `0V` (tắt hẳn); Rút chốt = tự khởi động lại | `[ ] Đạt` |
 
 ---
 
@@ -367,7 +325,7 @@ Sau khi hoàn thiện toàn bộ phần điện và cơ khí, đối chiếu tr�
 
 | Triệu chứng | Nguyên nhân khả dĩ | Biện pháp xử lý |
 |---|---|---|
-| Bật `U4 = ON` nhưng ESP32 không lên nguồn | Chưa rút chốt RBF hoặc chưa nối giắc `RDS1`; pin tụt áp `< 3.0V` bị mạch bảo vệ DW01 cắt | Kiểm tra giắc `RDS1` (hoặc cắm jumper thử khi test bàn); cắm sạc USB-C (`U8=WIRE`) kích lại mạch bảo vệ TP4056 |
+| Bật `U4 = ON` nhưng ESP32 không lên nguồn | Chưa rút chốt RBF ra ngoài hoặc chưa nối giắc `RDS`; pin tụt áp `< 3.0V` bị mạch bảo vệ DW01 cắt | Kiểm tra giắc `RDS` (hoặc cắm jumper thử khi test bàn); cắm sạc USB-C (`U8=WIRE`) kích lại mạch bảo vệ TP4056 |
 | Không quét thấy cảm biến `BMP280 / MPU6500 / GY-271` trên I2C | Chưa cấp nguồn nhánh `3V3_source` (chưa kích hoạt `PC817/AO3401 → Mini360`) hoặc lỏng Bus `J1/J4` | Đo kiểm điện áp chân `32 (3V3_source)` trên Bus; kiểm tra mối hàn chân `D21 (SDA)` và `D22 (SCL)` |
 | Đọc được GPS nhưng không nhận dữ liệu Camera (hoặc ngược lại) | Đảo trạng thái chân điều khiển `D12 / D14` của `74HC4066N` hoặc cắm nhầm cáp `J2 / J3` | Kiểm tra lại mức logic `D12` (CH1-GPS) & `D14` (CH2-CAM); xác nhận đúng thứ tự chân nguồn `5V` (`J2`) và `3.3V` (`J3`) |
-| LoRa `AS32/E32` không truyền hoặc tầm phát rất ngắn | Chân `MD0 (D32) / MD1 (D33)` sai chế độ; chưa vặn chặt anten SMA hoặc thiếu dòng `5V` | Đặt `MD0=LOW, MD1=LOW` cho chế độ truyền bình thường; kiểm tra đầu nối SMA và dung lượng pin Li-ion |
+| LoRa `AS32/E32` không truyền hoặc tầm phát rất ngắn | Chân `MD0 (D32) / MD1 (D33)` sai chế độ; chưa vặn chặt anten SMA xuyên lỗ `Ø15 mm` Mặt Sau (`-Y`) hoặc thiếu dòng `5V` | Đặt `MD0=LOW, MD1=LOW` cho chế độ truyền bình thường; kiểm tra đầu nối SMA và dung lượng pin Li-ion |
