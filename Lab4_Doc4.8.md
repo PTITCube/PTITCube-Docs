@@ -4,7 +4,7 @@ Tài liệu này hướng dẫn sơ đồ chân và trình tự cắm lắp tu�
 
 ## 1. Kiểm tra Bo nền `sensor1` sẵn sàng
 
-Trên bo nền `sensor1` (`80 × 80 mm`), toàn bộ **linh kiện dán SMD**, thanh **Bus `J1 (2×16)`**, 2 giắc **JST-GH 4P (`J2 GPS`, `J3 CAM`)**, các **hàng jump cái đen (`S1..S4`)** và **đế đen `DIP-14 (S5)`** đã được hàn hoàn thiện sẵn.
+Trên bo nền `sensor1` (`80 × 80 mm`), toàn bộ **linh kiện dán SMD** (chỉ có pad vàng tại linh kiện dán & jump header; lỗ khoan M3 không có vòng pad vàng), logo PTIT góc trái dưới PCB, thanh **Bus `J1 (2×16)`**, 2 giắc **JST-GH 4P (`J2 GPS`, `J3 CAM`)**, các **hàng jump cái đen (`S1..S4`) có lỗ cắm `2.54 mm`** và **đế đen `DIP-14 (S5)`** đã được hàn hoàn thiện sẵn. Toàn bộ chân cắm kim loại trên các module cảm biến và IC `74HC4066N` có màu **vàng kim** kèm ký hiệu chân sáng màu.
 
 - Ngắt toàn bộ nguồn cấp trước khi thao tác (`U4 = OFF`).
 - Xác nhận các jump cái đen (`S1..S4`), đế `DIP-14 (S5)` (vết khuyết chân 1 hướng lên **TRÊN**), hai giắc `J2/J3` và thanh Bus `J1 (2×16)` đều sạch lỗ và không cong chân.

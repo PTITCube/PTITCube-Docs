@@ -6,9 +6,9 @@ Tài liệu này hướng dẫn sơ đồ chân và trình tự cắm module LoR
 
 Trên bo `sensor1` (đã hoàn thiện 3 cảm biến I2C, IC `74HC4066N` và cáp `J2/J3` từ Lab 4), cặp jump cái đen `S4 (1×7 + 1×3)` tại vị trí `U6` đã được hàn sẵn:
 
-1. **Bước 5.1 — Cắm module LoRa `AS32 / E32-TTL-100` vào đế `S4`:** Ngắt toàn bộ nguồn (`U4 = OFF`); căn đúng hàng 7 chân tín hiệu (`MD0, MD1, RXD, TXD, AUX, VCC, GND`) và hàng 3 chân giữ cơ khí vào cặp jump cái đen `S4 (1×7 + 1×3)` tại khung `U6`, hướng đầu nối **SMA mạ vàng** ra sát mép sau (`-Y`) của bo `sensor1`.
+1. **Bước 5.1 — Cắm module LoRa `AS32 / E32-TTL-100` vào đế `S4`:** Ngắt toàn bộ nguồn (`U4 = OFF`); căn đúng hàng 7 chân tín hiệu (`MD0, MD1, RXD, TXD, AUX, VCC, GND`) và hàng 3 chân giữ cơ khí màu **vàng kim** (kèm ký hiệu chân sáng màu) vào cặp jump cái đen `S4 (1×7 + 1×3)` tại khung `U6`, hướng đầu nối **SMA cái gắn liền mép bo `U6`** ra sát mép sau (`-Y`) của bo `sensor1`.
    ![Hướng dẫn cắm module LoRa AS32/E32 vào đế S4 trên bo sensor1](https://raw.githubusercontent.com/PTITCube/PTITCube-Figs/main/png/step_04a_lora_exploded.png)
-2. **Bước 5.2 — Vặn chặt Anten SMA 170 mm & Kiểm tra tổng thể bo `sensor1`:** Luôn siết chặt trực tiếp anten LoRa 170 mm (`TX433-JKS-20`) vào đầu nối SMA trước khi cấp nguồn phát RF (**không dùng dây chuyển IPEX hay đai ốc gắn khung**). Khi ghép khung 1.2U ở Lab 6, tầng bo `sensor1` được nâng bằng trụ spacer đồng sao cho đầu SMA nằm **đồng trục với lỗ tròn `Ø15 mm` ở Mặt Sau (`-Y`)**, cho phép tháo và cắm thẳng anten từ ngoài xuyên vào đầu SMA.
+2. **Bước 5.2 — Vặn chặt Anten SMA 170 mm & Kiểm tra tổng thể bo `sensor1`:** Hệ thống chỉ sử dụng **2 loại đầu nối SMA**: **SMA cái** gắn liền trên module LoRa `U6` và **SMA đực** trên anten LoRa 170 mm (`TX433-JKS-20`). Vặn chặt anten SMA đực vào `U6` để kiểm tra RF (**không dùng dây chuyển IPEX hay đai ốc gắn khung**). Khi ghép khung 1.2U ở Lab 6, **tháo tạm anten ra trước khi lắp Mặt Sau (`-Y`)**, sau đó xuyên thẳng anten qua lỗ `Ø15 mm` vặn lại vào SMA cái trên `U6`.
    ![Hoàn thiện bo sensor1 với module LoRa, anten SMA 170mm và cáp GPS/CAM](https://raw.githubusercontent.com/PTITCube/PTITCube-Figs/main/png/step_04b_sensor_complete.png)
 
 ## 2. Kết nối `LoRa AS32 / E32-TTL-100 (U6)` với `ESP32` qua Bus `J1 / J4`

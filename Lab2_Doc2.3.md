@@ -17,26 +17,29 @@ Tài liệu này hướng dẫn thông số chân, trình tự cắm 4 module ng
 
 Bo nền `EPS_v1.2` đã được hàn sẵn toàn bộ linh kiện dán SMD, các jump cái đen `E2..E5`, 3 giắc JST (`BAT`, `RDS`, `SOLAR`), công tắc `U4 / U8`, thanh Bus `J4 (2×16)` và đã lắp sẵn `ESP32-DevKit-M1 (OBC)` từ Lab 1. Trước khi thao tác, luôn rút cáp USB/Pin và đảm bảo công tắc `U4 (POWER)` ở vị trí **TRÁI (`OFF`)**:
 
-1. **Bước 2.1 — Cắm module sạc pin `TP4056` vào đế `E2`:** Căn đủ 6 chân (`2 + 2 + 2` tương ứng các cặp `IN+ / IN-`, `BAT+ / BAT-`, `OUT+ / OUT-`) thẳng hàng với cụm jump cái đen `E2` rồi ấn thẳng đứng xuống đế.
+1. **Bước 2.1 — Cắm module sạc pin `TP4056` vào đế `E2`:** Trên phiên bản thực tế, module `TP4056` đã **gỡ bỏ cổng USB Type-C trên module** (nguồn sạc `5V` lấy từ cổng `USB-C J1` cố định trên `EPS_v1.2`). Căn đủ 6 chân đực màu vàng (`2 + 2 + 2` tương ứng các cặp `IN+ / IN-`, `BAT+ / BAT-`, `OUT+ / OUT-`) thẳng hàng với cụm jump cái đen `E2` rồi ấn thẳng đứng xuống đế.
    ![Lắp tuần tự module sạc TP4056 vào đế E2 trên EPS_v1.2](https://raw.githubusercontent.com/PTITCube/PTITCube-Figs/main/png/step_02a_tp4056.png)
-2. **Bước 2.2 — Cắm module tăng áp `CKCS BS01 5V` (mạch màu đen) vào đế `E3`:** Căn thẳng chân của mạch tăng áp `CKCS BS01` màu đen khớp vị trí `E3`; kiểm tra đúng cực đầu vào `VIN+ / VIN-` và đầu ra `5V OUT+ / OUT-` trước khi ấn khít.
+2. **Bước 2.2 — Cắm module tăng áp `CKCS BS01 5V` (mạch màu đen) vào đế `E3`:** Căn thẳng chân cắm màu vàng của mạch tăng áp `CKCS BS01` màu đen khớp vị trí `E3`; đối chiếu đúng cực đầu vào `VIN+ / VIN-` và đầu ra `5V OUT+ / OUT-` theo ký hiệu chân sáng màu trước khi ấn khít.
    ![Lắp tuần tự mạch tăng áp CKCS BS01 màu đen vào đế E3 trên EPS_v1.2](https://raw.githubusercontent.com/PTITCube/PTITCube-Figs/main/png/step_02b_boost_bs01.png)
 3. **Bước 2.3 — Hiệu chỉnh & cắm module hạ áp `Mini360 3.3V` vào đế `E4`:**
    - **⚠️ Cảnh báo bắt buộc:** Dùng nguồn ngoài và đồng hồ DMM **hiệu chỉnh biến trở trên `Mini360` về đúng `3.30 V ± 0.05 V` (hoặc kiểm tra niêm phong hiệu chuẩn của giảng viên) TRƯỚC KHI cắm lên bo `EPS_v1.2`** — cấp quá áp `5 V` sẽ phá hủy `ESP32`, `GPS` và cụm cảm biến `3.3 V`.
-   - Đối chiếu đúng đầu `IN` và `OUT`, sau đó ấn thẳng đứng xuống cụm jump cái đen `E4`.
+   - Đối chiếu đúng đầu `IN` và `OUT`, sau đó ấn thẳng đứng chân cắm màu vàng xuống cụm jump cái đen `E4`.
    ![Hiệu chỉnh 3.30V và lắp module hạ áp Mini360 vào đế E4 trên EPS_v1.2](https://raw.githubusercontent.com/PTITCube/PTITCube-Figs/main/png/step_02c_mini360.png)
-4. **Bước 2.4 — Cắm module giám sát pin `MAX17048` vào đế `E5`:** Căn hàng chân `1×6` (`VCC`, `GND`, `SCL`, `SDA`, `INT`, `QSTART`) cùng cặp chân `1×2` (`BAT+/BAT-`) vào cụm jump cái đen `E5` (địa chỉ I2C `0x36`), ấn đều tay sát mặt đế.
+4. **Bước 2.4 — Cắm module giám sát pin `MAX17048` vào đế `E5`:** Căn hàng chân `1×6` (`VCC`, `GND`, `SCL`, `SDA`, `INT`, `QSTART`) cùng cặp chân `1×2` (`BAT+/BAT-`) màu vàng vào cụm jump cái đen `E5` (địa chỉ I2C `0x36`), ấn đều tay sát mặt đế.
    ![Lắp tuần tự cảm biến pin MAX17048 vào đế E5 trên EPS_v1.2](https://raw.githubusercontent.com/PTITCube/PTITCube-Figs/main/png/step_02d_max17048.png)
-5. **Bước 2.5 — Cắm tuần tự dây Pin `BAT` & Công tắc hành trình `RDS (SS-5GL)` test bàn:**
-   - Giữ `U4 (POWER) = OFF`. Đối chiếu cực tính đầu dây khay pin Li-ion 1S (`3.7 V`): dây **Đỏ (`+`) = Pin 2**, dây **Đen (`-`) = Pin 1**, đẩy dứt khoát giắc JST-GH 2P vào cổng **`BAT` (mép dưới-phải)** tới khi khớp ngàm.
-   - Cắm dây công tắc hành trình **`SS-5GL`** (hoặc jumper nối tắt tạm khi test bàn) vào cổng **`RDS` (mép trên-phải)**. Cổng **`SOLAR`** nằm ở **mặt dưới PCB (`B.Cu`)**, giữ trống tới Lab 6 khi lắp tấm pin mặt trời lên khung.
+5. **Bước 2.5 — Cắm dây `Pin Li-Po (BAT)`, `Công tắc RDS` & `Solar Cell (SOLAR)` thuộc phân hệ EPS:**
+   - Giữ `U4 (POWER) = OFF`. Đối chiếu cực tính đầu dây Pin Li-ion 1S (`3.7 V`): dây **Đỏ (`+`) = Pin 2**, dây **Đen (`-`) = Pin 1**, cắm giắc JST-GH 2P vào cổng **`BAT`** (mép dưới-phải).
+   - Cắm giắc công tắc hành trình **`SS-5GL`** vào cổng **`RDS`** (mép trên-phải) và cắm giắc tấm **`Solar Cell`** vào cổng **`SOLAR`** (mặt dưới `EPS_v1.2`). *(Khi lắp vào khung 1.2U ở Lab 6, sẽ rút tạm giắc `SOLAR` để luồn dây qua lỗ vách phải rồi cắm lại).*
    ![Cắm tuần tự dây Pin BAT và Công tắc hành trình RDS trên EPS_v1.2](https://raw.githubusercontent.com/PTITCube/PTITCube-Figs/main/png/step_02e_eps_wiring_bat_rds.png)
+6. **Bước 2.6 — Lắp Spacer 2 mặt tầng 1, đặt `Khay pin` & Gạt công tắc kiểm tra:**
+   - **Cố định Spacer 2 mặt cho `EPS_v1.2` trước khi đưa khay pin vào:** Lắp `4 × Spacer đực-cái 19.0 mm` lên mặt trên `EPS_v1.2` (đầu đực hướng xuống mặt trên PCB) và `4 × Spacer 2 đầu cái 20.45 mm` ở mặt dưới `EPS_v1.2`.
+   - **Đưa `Khay pin` & `Pin Li-Po` vào vị trí:** Đặt `Khay pin` (`battery`, thực thể tách rời với viên pin) vào dưới spacer `20.45 mm`, đặt `Pin Li-Po` vào lòng khay sao cho dây `BAT` luồn gọn qua **rãnh chữ U ở cạnh `+Y`** của khay (không cấn thành khay hay trụ spacer), rồi bắt `4 × Spacer đực-cái 28.45 mm` từ mặt dưới khay pin.
 
 ## 3. Thao tác Công tắc & Quy trình Đo kiểm 6 Bước trên Bus `J4`
 
 - **Công tắc `U4 (POWER)`:** Gạt **TRÁI = `OFF`** (ngắt nguồn), **PHẢI = `ON`** (cấp nguồn hệ thống khi nhả công tắc `RDS`).
 - **Công tắc `U8 (SOURCE)`:** Gạt **TRÁI = `WIRE`** (sạc qua USB-C `J1`), **PHẢI = `SOLAR`** (sạc qua tấm pin mặt trời).
-- Xác nhận đủ 5 module (`ESP32`, `TP4056`, `CKCS BS01 đen`, `Mini360`, `MAX17048`) và 2 giắc `BAT`, `RDS` đã cắm khít; gạt `U4 = ON`, nhả nút `RDS` và dùng DMM đo kiểm trên thanh **Bus `J4 (2×16)`**: chân `15 (VIN ≈ 4.6 V)`, chân `30 (3V3 = 3.30 V)`, chân `32 (3V3_source = 3.30 V)` đạt chuẩn trước khi chồng tầng bo `sensor1`.
+- Xác nhận đủ 5 module (`ESP32`, `TP4056`, `CKCS BS01 đen`, `Mini360`, `MAX17048`) và 3 giắc (`BAT`, `RDS`, `SOLAR`) đã cắm khít; gạt thử công tắc `U4 = ON`, nhả nút `RDS` và dùng DMM đo kiểm trên thanh **Bus `J4 (2×16)`**: chân `15 (VIN ≈ 4.6 V)`, chân `30 (3V3 = 3.30 V)`, chân `32 (3V3_source = 3.30 V)` đạt chuẩn trước khi chồng tầng bo `sensor1`.
 
 ![Trạng thái hoàn chỉnh bo EPS_v1.2 với 5 module, công tắc U4/U8 và điểm đo Bus J4](https://raw.githubusercontent.com/PTITCube/PTITCube-Figs/main/png/step_02_eps_connectors_switches.png)
 

@@ -1,6 +1,6 @@
 # TÀI LIỆU HƯỚNG DẪN LẮP RÁP LINH KIỆN VÀ TÍCH HỢP VỆ TINH PTIT CUBESAT 1.2U
 
-**Phiên bản tài liệu:** 2.1 (Đồng bộ CAD 3D 1.2U hoàn chỉnh: Solar `-X`, CAM+Flash+GPS Mặt Trước `+Y`, Ngàm Camera ẩn, Anten SMA trực tiếp lỗ `-Y`, Khay pin giữa Đáy–EPS, RBF cắm ngoài vào, Vít 4 cạnh & Spacer đồng, `BAT/SOLAR/RDS`)  
+**Phiên bản tài liệu:** 2.2 (Đồng bộ CAD 3D 1.2U mới nhất: `TP4056` bỏ cổng Type-C trên module, chân cắm vàng kim + ký hiệu chân sáng màu, Logo PTIT góc trái dưới PCB + lỗ M3 không vòng pad vàng, đầu SMA cái hàn liền mép LoRa, tách biệt `Pin Li-Po` và `Khay pin`, thứ tự Spacer tầng 1 & Khay pin tại Lab 2, và trình tự lắp khung 6 mặt `Bottom → Top → Front → Rear → Left → Right`)  
 **Hệ thống áp dụng:** PTIT CubeSat 1.2U (Bo nguồn & OBC `EPS_v1.2`, Bo cảm biến & truyền thông `sensor1`, Bo mở rộng `extra_board_v1.1`, Khung cơ khí 1.2U + Tấm Solar Cell `110 × 80 mm`)  
 **Nguồn thiết kế kỹ thuật:** Thư mục `cad/` (`01_structure/`, `02_pcb_3d/`, `03_pcb_components/`, `04_peripherals/`, `05_hardware_and_wiring/`), `file/` và `pcb/` (`EPS_v1.2`, `sensor1`, `extra_board_v1.1`)  
 **Kho hình ảnh minh họa:** Toàn bộ hình ảnh CAD 3D từng bước (`step_*.png`) và sơ đồ tích hợp mới nhất (`fig_*.png`) được tổng hợp tại `https://raw.githubusercontent.com/PTITCube/PTITCube-Figs/main/png/`.
@@ -54,7 +54,7 @@ Hệ thống vệ tinh giáo dục và thực hành **PTIT CubeSat 1.2U** đư�
 
 ### 2.1. Hệ thống Jump cái (Female Headers) & Đế cắm trên 2 Tầng PCB dưới
 
-Để loại bỏ hoàn toàn thao tác hàn khi học viên lắp ráp và giúp tháo/lắp kiểm tra từng module dễ dàng trong quá trình thực hành Lab, hai tầng bo mạch phía dưới (`EPS_v1.2` và `sensor1`) được gia công hàn sẵn đầy đủ linh kiện dán SMD, cổng `USB-C`, khe `MicroSD (P1)`, giắc JST, các dãy **Jump cái bước `2.54 mm`** và **Đế IC** như hai ảnh CAD nền bên dưới:
+Để loại bỏ hoàn toàn thao tác hàn khi học viên lắp ráp và giúp tháo/lắp kiểm tra từng module dễ dàng trong quá trình thực hành Lab, hai tầng bo mạch phía dưới (`EPS_v1.2` và `sensor1`) được gia công hàn sẵn đầy đủ linh kiện dán SMD (chỉ có pad vàng tại linh kiện dán & jump header; lỗ khoan M3 không có vòng pad vàng), logo PTIT ở góc trái dưới PCB, cổng `USB-C`, khe `MicroSD (P1)`, giắc JST, các dãy **Jump cái bước `2.54 mm`** có lỗ cắm rõ ràng và **Đế IC**. Chân cắm kim loại trên toàn bộ 10 module cắm có màu **vàng kim** kèm ký hiệu chân sáng màu, như hai ảnh CAD nền bên dưới:
 
 ![Bo nền EPS_v1.2 đã hàn sẵn SMD, JST và toàn bộ Jump cái đen E1–E5, Bus J4](https://raw.githubusercontent.com/PTITCube/PTITCube-Figs/main/png/step_01a_eps_base_ready.png)
 ![Bo nền sensor1 đã hàn sẵn SMD, JST J2/J3, Bus J1, Jump cái S1–S4 và đế DIP-14 S5](https://raw.githubusercontent.com/PTITCube/PTITCube-Figs/main/png/step_03a_sensor_base_ready.png)
@@ -106,7 +106,7 @@ Hệ thống vệ tinh giáo dục và thực hành **PTIT CubeSat 1.2U** đư�
 |---:|---|---|---|---:|---|
 | 1 | `U1` | Vi điều khiển `ESP32-DevKit-M1` (30 chân) | `E1` — 2× Jump cái `1×15` | 1 | Lab 1 |
 | 2 | `MicroSD` | Thẻ nhớ MicroSD (định dạng FAT32) | Khe `P1` (mặt dưới, hàn sẵn) | 1 | Lab 1 |
-| 3 | `D4` | Module sạc Li-ion `TP4056 Type-C` (6 chân đực) | `E2` — Jump cái 6 chân | 1 | Lab 2 |
+| 3 | `D4` | Module sạc Li-ion `TP4056` (6 chân đực vàng, đã gỡ cổng Type-C trên module) | `E2` — Jump cái 6 chân | 1 | Lab 2 |
 | 4 | `U3` | Module tăng áp 5V `CKCS BS01` (PCB đen) | `E3` — Jump cái `1×2` | 1 | Lab 2 |
 | 5 | `U2` | Module hạ áp 3.3V `DSN-Mini-360` | `E4` — Jump cái `1×2` | 1 | Lab 2 |
 | 6 | `U7` | Module đo dung lượng pin `MAX17048` (6+2 chân) | `E5` — Jump cái `1×6` + `1×2` | 1 | Lab 2 |
@@ -130,9 +130,9 @@ Hệ thống vệ tinh giáo dục và thực hành **PTIT CubeSat 1.2U** đư�
 
 ### 3.3. Lab 2 — Cắm Tuần tự 4 Module Nguồn & Đấu dây Test bàn (`TP4056`, `CKCS BS01`, `Mini360`, `MAX17048`)
 
-1. **Cắm Module Sạc `D4 (TP4056)` vào `E2`:** Đảm bảo `U4 = OFF`, căn đủ 6 chân (`2+2+2`) vào cụm Jump cái đen `E2` rồi ấn thẳng đứng.
+1. **Cắm Module Sạc `D4 (TP4056)` vào `E2`:** Đảm bảo `U4 = OFF`. Trên phiên bản kit thực tế, module `TP4056` đã được **gỡ bỏ cổng USB Type-C trên module** (nguồn sạc `5V` đi qua cổng `USB-C J1` cố định trên `EPS_v1.2`). Căn đủ 6 chân đực màu vàng (`2+2+2`) vào cụm Jump cái đen `E2` rồi ấn thẳng đứng.
    ![Lắp tuần tự TP4056 vào E2](https://raw.githubusercontent.com/PTITCube/PTITCube-Figs/main/png/step_02a_tp4056.png)
-2. **Cắm Module Tăng áp `U3 (CKCS BS01 — mạch màu đen)` vào `E3`:** Căn đúng chiều `VIN+/VIN-` và `5V OUT+/OUT-` theo ký hiệu silkscreen `Boost Converter`, ấn khít vào cụm Jump cái đen `E3`.
+2. **Cắm Module Tăng áp `U3 (CKCS BS01 — mạch màu đen)` vào `E3`:** Căn đúng chiều `VIN+/VIN-` và `5V OUT+/OUT-` theo ký hiệu chân sáng màu trên module và silkscreen `Boost Converter`, ấn khít chân cắm vàng vào cụm Jump cái đen `E3`.
    ![Lắp tuần tự Boost CKCS BS01 màu đen vào E3](https://raw.githubusercontent.com/PTITCube/PTITCube-Figs/main/png/step_02b_boost_bs01.png)
 3. **Hiệu chỉnh trước & cắm Module Hạ áp `U2 (Mini360)` vào `E4` (BẮT BUỘC CHỈNH ÁP TRƯỚC KHI CẮM):**
    - Cấp nguồn thử `5.0V` vào `IN+/IN-` của `Mini360` rời, đo `OUT+/OUT-` bằng DMM và xoay nhẹ chiết áp tới đúng **`3.30V ± 0.05V`**.
@@ -140,9 +140,13 @@ Hệ thống vệ tinh giáo dục và thực hành **PTIT CubeSat 1.2U** đư�
    ![Hiệu chỉnh 3.30V và lắp Mini360 vào E4](https://raw.githubusercontent.com/PTITCube/PTITCube-Figs/main/png/step_02c_mini360.png)
 4. **Cắm Module Giám sát Pin `U7 (MAX17048)` vào `E5`:** Căn đồng thời hàng 6 chân I2C (`VCC, GND, SCL, SDA, INT, QSTART`) và 2 chân `BAT+/BAT-` vào cụm Jump cái đen `E5`, ấn phẳng sát đế.
    ![Lắp tuần tự MAX17048 vào E5](https://raw.githubusercontent.com/PTITCube/PTITCube-Figs/main/png/step_02d_max17048.png)
-5. **Cắm tuần tự dây Pin `BAT` & Công tắc `RDS` test bàn:** Xác nhận `U4 = OFF`, đối chiếu cực dây Đỏ (`Pin 2: +`) / Đen (`Pin 1: -`) cắm vào giắc `BAT` (mép dưới-phải) và cắm công tắc `SS-5GL` vào giắc `RDS` (mép trên-phải).
+5. **Cắm dây `Pin Li-Po (BAT)`, `Công tắc RDS` & `Solar Cell (SOLAR)` thuộc phân hệ EPS:**
+   - Xác nhận `U4 = OFF`. Đối chiếu cực dây Đỏ (`Pin 2: +`) / Đen (`Pin 1: -`), cắm giắc JST của **Pin Li-Po** vào cổng **`BAT`** (mép dưới-phải), cắm giắc của công tắc hành trình **`SS-5GL`** vào cổng **`RDS`** (mép trên-phải), và cắm giắc tấm **`Solar Cell`** vào cổng **`SOLAR`** (mặt dưới `EPS_v1.2`).
    ![Cắm dây BAT và RDS test bàn](https://raw.githubusercontent.com/PTITCube/PTITCube-Figs/main/png/step_02e_eps_wiring_bat_rds.png)
-6. **Tổng kiểm tra trạng thái 5 Module, Công tắc `U4/U8` & Bus `J4`:** Xác nhận đủ 5 module và 2 giắc `BAT`, `RDS` đã cắm khít trước khi đo DMM 6 bước.
+6. **Cố định Spacer 2 mặt tầng 1, đặt `Khay pin` & Gạt công tắc kiểm tra:**
+   - **Lắp Spacer 2 mặt cho `EPS_v1.2` trước khi đưa khay pin vào:** Lắp `4 × Spacer đực-cái 19.0 mm` lên mặt trên `EPS_v1.2` (đầu đực hướng xuống mặt trên PCB) và `4 × Spacer 2 đầu cái 20.45 mm` ở mặt dưới `EPS_v1.2`.
+   - **Đưa `Khay pin` & `Pin Li-Po` vào vị trí:** Đặt `Khay pin` (`battery`, thực thể tách rời với viên pin) vào dưới spacer `20.45 mm`, đặt viên `Pin Li-Po` vào lòng khay sao cho dây JST `BAT` đi gọn qua **rãnh chữ U ở cạnh `+Y`** của khay (không cấn thành khay hay trụ spacer), rồi bắt `4 × Spacer đực-cái 28.45 mm` từ mặt dưới khay pin.
+   - **Kiểm tra hoàn thiện Lab 2:** Xác nhận đủ 5 module, 3 giắc (`BAT`, `RDS`, `SOLAR`) và gạt thử công tắc `U4 / U8` trước khi đo DMM 6 bước.
    ![Trạng thái hoàn chỉnh bo EPS_v1.2 sau Lab 2](https://raw.githubusercontent.com/PTITCube/PTITCube-Figs/main/png/step_02_eps_connectors_switches.png)
 
 ---
@@ -198,8 +202,8 @@ Thực hiện lần lượt **6 bước kiểm tra** trước khi xếp chồng 
    - **Tuyệt đối không cắm nhầm dây cáp giữa cổng `J2` và `J3`** vì khác nhau cả vị trí chân lẫn mức điện áp (`5V` vs `3.3V`)!
    ![Cắm tuần tự cáp 4P GPS (J2) và Camera (J3)](https://raw.githubusercontent.com/PTITCube/PTITCube-Figs/main/png/step_03f_gps_cam_wires.png)
 3. **Cắm Module LoRa `U6 (AS32 / E32-TTL-100)` vào Jump cái `S4 (1×7 + 1×3)` & Vặn Anten SMA:**
-   - Căn đồng thời hàng 7 chân tín hiệu (`MD0..GND`) và 3 chân giữ cơ khí gần đầu SMA vào đế đen `S4`, ấn thẳng đứng.
-   - Khi tích hợp khung 1.2U, **anten LoRa 170 mm (`TX433-JKS-20`) cắm thẳng từ ngoài qua lỗ `Ø15 mm` ở Mặt Sau (`-Y`) vào đầu SMA** (không dùng dây IPEX và không có đai ốc bắt khung). Luôn siết chặt đầu nối SMA trước khi phát RF.
+   - Căn đồng thời hàng 7 chân tín hiệu (`MD0..GND`) và 3 chân giữ cơ khí màu vàng gần đầu SMA cái (hàn liền mép bo `U6`) vào đế đen `S4`, ấn thẳng đứng.
+   - Hệ thống chỉ sử dụng **2 loại đầu nối SMA**: **SMA cái** gắn liền trên module LoRa `U6` và **SMA đực** trên anten LoRa 170 mm (`TX433-JKS-20`). Trong Lab 4/5, vặn sẵn anten SMA đực vào `U6` để kiểm tra RF; khi chuyển sang lắp Mặt Sau (`-Y`) ở Lab 6, **tháo tạm anten ra**, lắp mặt khung `-Y` rồi mới xuyên thẳng anten qua lỗ `Ø15 mm` vặn chặt lại vào SMA cái (không dùng dây IPEX hay đai ốc bắt khung).
    ![Lắp tuần tự module LoRa vào S4](https://raw.githubusercontent.com/PTITCube/PTITCube-Figs/main/png/step_04a_lora_exploded.png)
    ![Hoàn thiện bo sensor1 với module LoRa, anten SMA 170mm và cáp GPS/CAM](https://raw.githubusercontent.com/PTITCube/PTITCube-Figs/main/png/step_04b_sensor_complete.png)
 
@@ -271,37 +275,37 @@ Bo mạch `extra_board_v1.1` nằm ở tầng trên cùng, đã hàn sẵn đầ
 
 ---
 
-### 6.2. Bước 5.1 — Xếp chồng Cụm 3 Bo mạch & Treo Khay Pin Giữa Đáy (`bottom`) – Bo `EPS`
+### 6.2. Bước 5.1 — Xếp chồng Cụm 3 Bo mạch (Dùng lại Spacer Tầng 1 từ Lab 2)
 
 ![Hình 13: Xếp chồng 3 bo mạch và treo khay pin giữa đáy và EPS](https://raw.githubusercontent.com/PTITCube/PTITCube-Figs/main/png/fig_13_board_stack_assembly.png)
 *Hình 13: (a) Xếp chồng 3 tầng bo mạch qua Jump cái Bus `2×16` và trụ đồng Spacer `19.0 / 17.0 mm`; (b) Treo khay pin `battery` giữa mặt đáy `bottom` (`28.45 mm`) và bo `EPS` (`20.45 mm`).*
 
-1. **Chuẩn bị tầng 1 (`EPS_v1.2`) & Khay pin đặt giữa (`battery`):** Gạt `U4 = OFF`, đảm bảo thẻ nhớ MicroSD đã cắm vào khe `P1`. Lắp 4 trụ đồng Spacer M3 dưới (`28.45 mm`) trên mặt đáy `bottom`, đặt khay pin `battery` (chứa pin Li-Po + băng Kapton) lên trên rồi vặn tiếp 4 trụ đồng Spacer M3 (`20.45 mm`) đỡ bo `EPS_v1.2` sao cho khay pin nằm **cách đều `~20.45 mm`** giữa đáy và bo EPS.
-2. **Ghép tầng 2 (`sensor1`):** Lắp 4 trụ Spacer đồng **`19.0 mm`** trên `EPS_v1.2`, căn thẳng hàng đồng thời **32 chân Bus `J1` vào Jump cái `J4`** và 4 lỗ góc M3 rồi ấn đều tay thẳng đứng xuống. Mức nâng này giúp **đầu nối SMA của LoRa `U6` nằm ngang hàng chính xác với lỗ tròn `Ø15 mm` ở Mặt Sau (`-Y`)**.
-3. **Ghép tầng 3 (`extra_board_v1.1`):** Lắp 4 trụ Spacer đồng **`17.0 mm`** trên `sensor1`, căn thẳng Bus `J1`, ấn khít bo `extra_board_v1.1` rồi vặn 4 trụ Spacer đỉnh **`31.57 mm`** lên trên cùng.
-4. **Hướng lắp cụm bo trong khung:** Xoay cụm 3 bo sao cho cổng USB-C (`J1`), 2 công tắc (`U4`, `U8`) và đầu nối SMA anten LoRa hướng ra **Mặt Sau (`-Y`, `front`)**; cắm dây pin từ khay `battery` đúng cực vào cổng **`BAT`** trên `EPS_v1.2`.
+1. **Kiểm tra cụm tầng 1 (`EPS_v1.2`) & Khay pin (`battery`) đã lắp ở Lab 2:** Gạt `U4 = OFF`, đảm bảo thẻ nhớ MicroSD đã cắm vào khe `P1`. Tầng 1 đã có sẵn `4 × Spacer đực-cái 19.0 mm` trên mặt trên, `4 × Spacer 2 đầu cái 20.45 mm` dưới mặt dưới, `Khay pin` chứa `Pin Li-Po` (dây đi qua rãnh U `+Y` vào `BAT`) và `4 × Spacer đực-cái 28.45 mm` phía dưới — **không lắp lặp lại bộ spacer `19.0 mm`**.
+2. **Ghép tầng 2 (`sensor1`):** Đặt bo `sensor1` lên 4 trụ Spacer `19.0 mm` sẵn có trên `EPS_v1.2`, căn thẳng hàng đồng thời **32 chân Bus `J1` vào Jump cái `J4`** và 4 lỗ góc M3 rồi ấn đều tay thẳng đứng xuống. Mức nâng này giúp **đầu nối SMA cái hàn liền trên LoRa `U6` nằm ngang hàng chính xác với lỗ tròn `Ø15 mm` ở Mặt Sau (`-Y`)**.
+3. **Ghép tầng 3 (`extra_board_v1.1`):** Lắp `4 × Spacer đực-cái 17.0 mm` lên `sensor1` (đầu đực hướng xuống mặt trên PCB), căn thẳng Bus `J1`, ấn khít bo `extra_board_v1.1` rồi vặn `4 × Spacer đỉnh 31.57 mm` lên trên cùng.
+4. **Hướng lắp cụm bo trong khung:** Xoay cụm 3 bo sao cho cổng USB-C (`J1`), 2 công tắc (`U4`, `U8`) và đầu nối SMA cái anten LoRa hướng ra **Mặt Sau (`-Y`, `front`)**.
 
 ---
 
-### 6.3. Bước 5.2 — Lắp ráp Khung Kết cấu Cơ khí 1.2U (Đáy, 4 Vách & Xuyên thẳng Anten SMA)
+### 6.3. Bước 5.2 & 5.3 — Lắp ráp 6 Mặt Khung theo Trình tự Chuẩn (`Bottom → Top → Front → Rear → Left → Right`)
 
 ![Hình 14: Lắp ráp khung kết cấu cơ khí CubeSat 1.2U](https://raw.githubusercontent.com/PTITCube/PTITCube-Figs/main/png/fig_14_chassis_frame_assembly.png)
-*Hình 14: Quy trình 3 bước lắp đáy + khay pin đặt giữa, Mặt Trước (`+Y`) & Vách Trái (`+X`), rồi Mặt Sau (`-Y`) & Vách Phải (`-X`, chưa gắn tấm Solar) kèm xuyên thẳng anten SMA.*
+*Hình 14: Trình tự lắp từng mặt khung tuần tự: Đáy (`-Z`) → Nắp trên (`+Z`) + Limit Switch `RDS` & RBF → Mặt Trước (`+Y`) + CAM/GPS → Mặt Sau (`-Y`) + Anten SMA → Mặt Trái (`+X`) → Mặt Phải (`-X`) + Solar Cell.*
 
-1. **Bước 1 — Hoàn thiện Đáy (`bottom`), Khay Pin Giữa (`battery`) & Cụm 3 Bo:** Kiểm tra khay pin treo vững chắc giữa đáy và `EPS_v1.2`, bắt 4 vít 4 cạnh vàng đồng M3 từ dưới đáy `bottom` và kiểm tra giắc **`BAT`**.
-2. **Bước 2 — Lắp Mặt Trước (`rear_nothing`, `+Y`) & Vách Trái (`left`, `+X`):** Khớp mặt trước chứa cửa sổ Camera + Flash `5×5 mm` + GNSS L76X vào đáy `bottom`, đồng thời cài khớp vách trái `left (+X)`.
-3. **Bước 3 — Lắp Mặt Sau (`front`, `-Y`) & Vách Phải (`right_panel`, `-X` chưa gắn Solar):** Khớp mặt sau chứa cửa sổ USB/công tắc & lỗ `Ø15 mm` cùng vách phải `-X` (giữ hở chưa bắt tấm Solar để đóng nắp trên trước); **xuyên thẳng anten LoRa 170 mm qua lỗ `Ø15 mm` Mặt Sau vặn chặt vào đầu SMA** và siết đối xứng các vít 4 cạnh vàng đồng.
+1. **Bước 1 — Mặt Đáy (`bottom`, `-Z`):** Đặt cụm 3 tầng bo + khay pin lên mặt đáy `bottom` sao cho 4 trụ `Spacer 28.45 mm` khớp 4 lỗ góc, bắt 4 vít 4 cạnh vàng đồng M3 từ dưới đáy lên.
+2. **Bước 2 — Mặt Trên (`top`, `+Z`) & Công tắc `RDS`:** Giữ giắc JST `RDS` của `Limit Switch (SS-5GL)` cắm cố định trên `EPS_v1.2`, kéo công tắc cùng dây lên bắt 2 vít cố định vào mặt `top` trước. Sau đó hạ mặt `top (+Z)` lên 4 spacer đỉnh `31.57 mm`, bắt 8 vít 4 cạnh vàng đồng và cài chốt đỏ **`Body` (RBF Pin) từ ngoài vào trong (`-Y → +Y`)**.
+3. **Bước 3 — Mặt Trước (`rear_nothing`, `+Y`) & Cụm `CAM + Flash + GPS`:** Đưa Mặt Trước `+Y` vào vị trí, kéo cáp `J2 (GPS)` và `J3 (CAM)` (tránh đi xuyên qua bo/khung), lắp ngàm `hold_camera` cố định Camera OV2640 + Flash `5×5 mm` + GNSS L76X từ **phía trong**, sau đó quay ra **phía ngoài** bắt vít cố định và ghép mặt `+Y` vào khung.
+4. **Bước 4 — Mặt Sau (`front`, `-Y`) & Lắp lại Anten SMA:** Tháo tạm anten LoRa 170 mm (nếu đang vặn từ Lab 4/5), ghép mặt `-Y` (cửa sổ USB/công tắc & lỗ `Ø15 mm`) và bắt vít cố định vào khung, sau đó xuyên thẳng đầu **SMA đực** của anten qua lỗ `Ø15 mm` vặn chặt vào **SMA cái** trên `U6`.
 
 ---
 
-### 6.4. Bước 5.3 — Lắp Cụm CAM/GPS Ẩn Trong, Đóng Nắp Top (`+Z`) & Chốt RBF Trước — Gắn Solar Cell (`-X`) Sau Cùng
+### 6.4. Hoàn thiện Hai Vách Hông (`Left +X` → `Right -X` & `Solar Cell`)
 
 ![Hình 15: Lắp cụm CAM/GPS ẩn trong, đóng nắp Top +Z & chốt RBF trước rồi gắn Solar Cell -X sau cùng](https://raw.githubusercontent.com/PTITCube/PTITCube-Figs/main/png/fig_15_payload_solar_top_assembly.png)
-*Hình 15: Trình tự chuẩn HEPTA-SAT: lắp cụm CAM/Flash/GPS ẩn trong (`+Y`) → đóng nắp trên `top (+Z)` & đẩy chốt `RBF (Body)` từ ngoài vào TRƯỚC → luồn dây `SOLAR` & gắn tấm `Solar Cell 110×80 mm` (`-X`) SAU CÙNG.*
+*Hình 15: Chi tiết lắp đặt CAM/GPS ẩn trong (`+Y`), cố định Top `+Z` & RBF trước khi luồn dây `SOLAR` qua vách Phải `-X` và bắt vít tấm `Solar Cell 110×80 mm`.*
 
-1. **Bước 1 — Lắp Camera + Flash + GNSS L76X tại Mặt Trước (`+Y`):** Cố định ngàm `hold_camera` **giấu kín hoàn toàn bên trong** Mặt Trước `rear_nothing`, căn ống kính Camera OV2640 khớp lỗ giữa, đèn Flash LED khớp ô vuông `5×5 mm` phía trên, và gắn module **GNSS L76X** (anten gốm `24.6×24.6 mm`) khớp cửa sổ `26×26 mm` ngay bên cạnh. Cắm cáp 4 chân vào **`J2 (GPS)`** và **`J3 (CAM)`** trên `sensor1`.
-2. **Bước 2 — Đóng Nắp trên (`top`, `+Z`) & Cài Chốt RBF từ Ngoài vào (TRƯỚC khi gắn Solar):** Cắm dây công tắc `SS-5GL` vào giắc **`RDS`**, kiểm tra lần cuối đầu SMA anten LoRa & thẻ MicroSD; hạ nắp `top (+Z)` lên 4 spacer `31.57 mm`, bắt 8 vít 4 cạnh vàng đồng + 2 vít công tắc RDS, rồi đẩy chốt đỏ **`Body` (RBF Pin) từ ngoài vào trong (`-Y → +Y`)** đè lên công tắc hành trình để khóa nguồn an toàn trước khi đóng kín mặt `-X`.
-3. **Bước 3 — Luồn dây `SOLAR` & Gắn Tấm Solar Cell `110 × 80 mm` lên Vách Phải (`-X`) (SAU CÙNG):** Khi toàn bộ khối thân và nắp trên đã cố định, luồn dây nguồn từ mặt sau tấm Solar Cell qua lỗ tròn trên vách phải `right_panel` vào cắm đúng cực tại giắc **`SOLAR`** mặt dưới bo EPS (`Pin 1: -`, `Pin 2: +`), rồi bắt 4 vít 4 cạnh vàng đồng hoàn tất tấm pin mặt trời lên vách `-X`.
+5. **Bước 5 — Mặt Trái (`left`, `+X`):** Lắp vách hông trái (mặt nhìn xuyên) và bắt vít 4 cạnh vàng đồng cố định vào khung.
+6. **Bước 6 — Mặt Phải (`right_panel`, `-X`) & Tấm `Solar Cell 110 × 80 mm` (SAU CÙNG):** Tháo tạm giắc `SOLAR` trên `EPS_v1.2` để luồn dây tấm `Solar Cell` qua lỗ tròn trên vách `right_panel`, quan sát từ phía trong để cắm chặt lại giắc `SOLAR` vào `EPS_v1.2` (dây uốn dưới nền tấm pin, không đè xuyên qua cell). **Chỉ sau khi mặt Top (`+Z`) và vách `right_panel` đã cố định chắc chắn**, mới đặt tấm `Solar Cell 110 × 80 mm` lên mặt `-X` và bắt 4 vít hoàn tất.
 
 ---
 
